@@ -1,0 +1,13 @@
+{
+  "name": "Bayazit Staats-Chronik",
+  "short_name": "Staats-Chronik",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#05080d",
+  "theme_color": "#05080d",
+  "icons": [
+    {"src": "icons/staaten-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icons/staaten-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
