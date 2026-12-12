@@ -59,7 +59,7 @@ h1{font:800 clamp(24px,6vw,36px)/1.1 "JetBrains Mono",ui-monospace,monospace;let
 .view{display:none}.view.on{display:block}
 </style>
 <div id="top">
-  <div class="label" id="count">Europa komplett · Stand 12.12.2026</div>
+  <div class="label" id="count">Europa und Asien komplett · Stand 12.12.2026</div>
   <h1>Wer regierte wann?</h1>
   <p class="lead">Staatsoberhäupter und Regierungschefs seit 1945. Tippe ein Land an oder frage nach einem Jahr.</p>
   <nav class="tabs">
@@ -138,11 +138,29 @@ h1{font:800 clamp(24px,6vw,36px)/1.1 "JetBrains Mono",ui-monospace,monospace;let
 .endnote{color:var(--ink-muted);font-size:13px;margin-top:22px}
 </style>
 <section class="view" id="v-info">
-  <div class="info"><h4 style="color:var(--blue)">Was ist drin?</h4><p>Die App enthält 59 Länder mit ihren Staatsoberhäuptern und Regierungschefs von 1945 bis heute. Europa ist vollständig, aus den anderen Kontinenten sind die größten Länder dabei. Die übrigen Länder kommen Kontinent für Kontinent dazu, danach Deutschland ausführlich (alle Kabinette, DDR, Ministerpräsidenten der Bundesländer) und der Bereich Diktatoren.</p></div>
+  <div class="info"><h4 style="color:var(--blue)">Was ist drin?</h4><p>Die App enthält 101 Länder mit ihren Staatsoberhäuptern und Regierungschefs von 1945 bis heute. Europa und Asien sind vollständig, aus den anderen Kontinenten sind die größten Länder dabei. Die übrigen Länder kommen Kontinent für Kontinent dazu, danach Deutschland ausführlich (alle Kabinette, DDR, Ministerpräsidenten der Bundesländer) und der Bereich Diktatoren.</p></div>
   <div class="info"><h4 style="color:var(--gold)">So sind die Daten gemeint</h4><ul><li>Angegeben sind Jahre, keine Tagesdaten. Im Wechseljahr stehen deshalb zwei Namen.</li><li>Sehr kurze Übergangsregierungen sind teils zusammengefasst oder weggelassen. Das steht dann beim Land.</li><li>Die aktuellen Amtsinhaber wurden am 12.12.2026 geprüft.</li></ul></div>
   <div class="info"><h4 style="color:var(--green)">Stand</h4><p>12. Dezember 2026. Ämter wechseln laufend – bei wichtigen Entscheidungen bitte eine aktuelle Quelle prüfen.</p></div>
 </section>
 
+<style>
+@media (min-width:900px){
+body{font-size:17px}.wrap{max-width:1360px;padding:26px 32px 64px}
+.brand{font-size:20px}.label{font-size:12.5px}h1{font-size:44px}.lead{font-size:18.5px;max-width:820px}
+.tabs button,.tbtn,.tmenu button,.back{font-size:14.5px;min-height:48px;padding:0 22px}
+.chips button{font-size:13.5px;min-height:44px;padding:0 16px}
+.search{font-size:17.5px;min-height:54px;padding:0 18px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.tile{padding:22px}.tile h3{font-size:22px;padding-right:70px}.tile p{font-size:15.5px}.tile .flag{font-size:54px}
+.dhead .flag{font-size:68px}.note{font-size:17px;padding:16px 20px}
+.cols{gap:24px}.sec h4{font-size:15.5px}
+.row{padding:15px 18px}.row .yrs{font-size:15px}.row .nm{font-size:19px}.row .sub{font-size:14.5px}.pill{font-size:11.5px}
+.ybox{padding:24px}.ynum{font-size:64px}
+#ylist{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:10px}
+.yrow{margin:0;grid-template-columns:44px 1fr;padding:14px 18px}.yrow .f{font-size:32px}.yrow b{font-size:15px}.yrow div div{font-size:15.5px}
+.info{padding:20px}.info h4{font-size:15px}.info p,.info ul{font-size:17px}.endnote{font-size:14.5px}
+}
+</style>
 <p class="endnote">Nachschlagewerk zu Lernzwecken. Angaben ohne Gewähr.</p>
 </div>
 
@@ -368,7 +386,163 @@ var L=[
  s:[["Pius XII.",1939,1958],["Johannes XXIII.",1958,1963],["Paul VI.",1963,1978],["Johannes Paul I.",1978,1978],["Johannes Paul II.",1978,2005],["Benedikt XVI.",2005,2013],["Franziskus",2013,2025],["Leo XIV.",2025,0]]},
 {id:"cy",n:"Zypern",f:"🇨🇾",r:"Europa",c:"orange",st:"Präsident",
  note:"Unabhängig seit 1960. Der Präsident ist zugleich Regierungschef. Seit 1974 ist die Insel geteilt.",
- s:[["Makarios III.",1960,1977,"1974 kurz durch einen Putsch gestürzt"],["Spyros Kyprianou",1977,1988],["Georgios Vasiliou",1988,1993],["Glafkos Klerides",1993,2003],["Tassos Papadopoulos",2003,2008],["Dimitris Christofias",2008,2013],["Nikos Anastasiadis",2013,2023],["Nikos Christodoulidis",2023,0]]}
+ s:[["Makarios III.",1960,1977,"1974 kurz durch einen Putsch gestürzt"],["Spyros Kyprianou",1977,1988],["Georgios Vasiliou",1988,1993],["Glafkos Klerides",1993,2003],["Tassos Papadopoulos",2003,2008],["Dimitris Christofias",2008,2013],["Nikos Anastasiadis",2013,2023],["Nikos Christodoulidis",2023,0]]},
+{id:"af",n:"Afghanistan",f:"🇦🇫",r:"Asien",c:"green",st:"Staatsoberhaupt / Machthaber",rt:"Regierungschef",
+ note:"Bis 1973 Königreich. Seit 2021 regieren wieder die Taliban, deren Regierung international kaum anerkannt ist. Die Regierungschefs vor 2021 werden später einzeln ergänzt.",
+ s:[["Mohammed Zahir Schah",1933,1973,"König"],["Mohammed Daoud Khan",1973,1978,"Präsident"],["Nur Muhammad Taraki",1978,1979],["Hafizullah Amin",1979,1979],["Babrak Karmal",1979,1986],["Mohammed Nadschibullah",1986,1992],["Burhanuddin Rabbani",1992,1996,"Präsident"],["Mullah Mohammed Omar",1996,2001,"Taliban"],["Hamid Karzai",2001,2014,"Präsident"],["Aschraf Ghani",2014,2021,"Präsident"],["Hibatullah Achundsada",2021,0,"Oberster Führer der Taliban"]],
+ g:[["Regierungschefs vor 2021",1945,2021,"wird einzeln ergänzt"],["Hasan Achund",2021,0,"Taliban"]]},
+{id:"am",n:"Armenien",f:"🇦🇲",r:"Asien",c:"orange",st:"Präsident",rt:"Ministerpräsident",
+ note:"Unabhängig seit 1991, davor Teil der Sowjetunion. Seit 2018 liegt die Macht beim Ministerpräsidenten. Die Regierungschefs davor werden später einzeln ergänzt.",
+ s:[["Lewon Ter-Petrosjan",1991,1998],["Robert Kotscharjan",1998,2008],["Sersch Sargsjan",2008,2018],["Armen Sarkissjan",2018,2022],["Wahagn Chatschaturjan",2022,0]],
+ g:[["Viele Regierungschefs",1991,2018,"wird einzeln ergänzt"],["Nikol Paschinjan",2018,0]]},
+{id:"az",n:"Aserbaidschan",f:"🇦🇿",r:"Asien",c:"blue",st:"Präsident",rt:"Ministerpräsident",
+ note:"Unabhängig seit 1991, davor Teil der Sowjetunion.",
+ s:[["Ajas Mutalibow",1991,1992],["Abulfas Eltschibej",1992,1993],["Heydär Äliyev",1993,2003],["İlham Äliyev",2003,0]],
+ g:[["Mehrere Regierungschefs",1991,1996,"wird einzeln ergänzt"],["Artur Rasizadä",1996,2018,"2003 kurz İlham Äliyev"],["Novruz Mämmädov",2018,2019],["Äli Äsädov",2019,0]]},
+{id:"bh",n:"Bahrain",f:"🇧🇭",r:"Asien",c:"red",st:"Emir / König",rt:"Premierminister",
+ note:"Unabhängig seit 1971, Königreich seit 2002.",
+ s:[["Isa bin Salman Al Chalifa",1961,1999,"Emir"],["Hamad bin Isa Al Chalifa",1999,0,"Emir, seit 2002 König"]],
+ g:[["Chalifa bin Salman Al Chalifa",1971,2020],["Salman bin Hamad Al Chalifa",2020,0,"Kronprinz"]]},
+{id:"bd",n:"Bangladesch",f:"🇧🇩",r:"Asien",c:"green",st:"Regierungschef / Machthaber",
+ note:"Unabhängig seit 1971, davor Teil Pakistans. Aufgeführt ist, wer das Land tatsächlich regierte. Der Präsident hat seit 1991 vor allem repräsentative Aufgaben (Ende 2026: Mirza Fakhrul Islam Alamgir).",
+ s:[["Sheikh Mujibur Rahman",1971,1975,"Staatsgründer"],["Ziaur Rahman",1975,1981,"Militärherrscher, Präsident"],["Abdus Sattar",1981,1982,"Präsident"],["Hussain Muhammad Ershad",1982,1990,"Militärherrscher"],["Khaleda Zia",1991,1996,"Premierministerin"],["Sheikh Hasina",1996,2001,"Premierministerin"],["Khaleda Zia",2001,2006,"Premierministerin"],["Übergangsregierungen",2006,2009],["Sheikh Hasina",2009,2024,"Premierministerin"],["Muhammad Yunus",2024,2026,"Chef der Übergangsregierung"],["Tarique Rahman",2026,0,"Premierminister"]]},
+{id:"bt",n:"Bhutan",f:"🇧🇹",r:"Asien",c:"orange",st:"König",rt:"Premierminister",
+ note:"Gewählte Regierungen gibt es seit 2008. Zwischen den Wahlen führten kurz Übergangsregierungen.",
+ s:[["Jigme Wangchuck",1926,1952],["Jigme Dorji Wangchuck",1952,1972],["Jigme Singye Wangchuck",1972,2006],["Jigme Khesar Namgyel Wangchuck",2006,0]],
+ g:[["Jigme Thinley",2008,2013],["Tshering Tobgay",2013,2018],["Lotay Tshering",2018,2023],["Tshering Tobgay",2024,0]]},
+{id:"bn",n:"Brunei",f:"🇧🇳",r:"Asien",c:"gold",st:"Sultan",
+ note:"Unabhängig seit 1984. Der Sultan ist zugleich Regierungschef.",
+ s:[["Omar Ali Saifuddien III.",1950,1967],["Hassanal Bolkiah",1967,0]]},
+{id:"ge",n:"Georgien",f:"🇬🇪",r:"Asien",c:"red",st:"Präsident",rt:"Ministerpräsident",
+ note:"Unabhängig seit 1991, davor Teil der Sowjetunion. Die Regierungschefs vor 2012 werden später einzeln ergänzt.",
+ s:[["Swiad Gamsachurdia",1991,1992],["Eduard Schewardnadse",1992,2003],["Micheil Saakaschwili",2004,2013],["Giorgi Margwelaschwili",2013,2018],["Salome Surabischwili",2018,2024],["Micheil Kawelaschwili",2024,0]],
+ g:[["Regierungschefs vor 2012",1991,2012,"wird einzeln ergänzt"],["Bidsina Iwanischwili",2012,2013],["Irakli Gharibaschwili",2013,2015],["Giorgi Kwirikaschwili",2015,2018],["Mamuka Bachtadse",2018,2019],["Giorgi Gacharia",2019,2021],["Irakli Gharibaschwili",2021,2024],["Irakli Kobachidse",2024,0]]},
+{id:"id",n:"Indonesien",f:"🇮🇩",r:"Asien",c:"red",st:"Präsident",
+ note:"Unabhängigkeit 1945 erklärt. Der Präsident ist zugleich Regierungschef.",
+ s:[["Sukarno",1945,1967],["Suharto",1967,1998,"Militärherrschaft („Neue Ordnung“)"],["Bacharuddin Jusuf Habibie",1998,1999],["Abdurrahman Wahid",1999,2001],["Megawati Sukarnoputri",2001,2004],["Susilo Bambang Yudhoyono",2004,2014],["Joko Widodo",2014,2024],["Prabowo Subianto",2024,0]]},
+{id:"iq",n:"Irak",f:"🇮🇶",r:"Asien",c:"red",st:"Staatsoberhaupt",rt:"Ministerpräsident",
+ note:"Bis 1958 Königreich. Seit 2005 liegt die Regierungsmacht beim Ministerpräsidenten. Die Regierungschefs vor 2004 werden später einzeln ergänzt.",
+ s:[["Faisal II.",1939,1958,"König"],["Abd al-Karim Qasim",1958,1963,"nach dem Putsch von 1958"],["Abd as-Salam Arif",1963,1966,"Präsident"],["Abd ar-Rahman Arif",1966,1968,"Präsident"],["Ahmad Hasan al-Bakr",1968,1979,"Präsident"],["Saddam Hussein",1979,2003,"Präsident, Diktator"],["Übergangsverwaltung unter Führung der USA",2003,2004],["Ghazi al-Yawar",2004,2005,"Präsident"],["Dschalal Talabani",2005,2014,"Präsident"],["Fuad Masum",2014,2018,"Präsident"],["Barham Salih",2018,2022,"Präsident"],["Abdul Latif Raschid",2022,2026,"Präsident"],["Nizar Amidi",2026,0,"Präsident"]],
+ g:[["Regierungschefs vor 2004",1945,2003,"wird einzeln ergänzt"],["Iyad Allawi",2004,2005],["Ibrahim al-Dschafari",2005,2006],["Nuri al-Maliki",2006,2014],["Haider al-Abadi",2014,2018],["Adil Abd al-Mahdi",2018,2020],["Mustafa al-Kadhimi",2020,2022],["Mohammed Schia as-Sudani",2022,2026],["Ali al-Zaidi",2026,0]]},
+{id:"ir",n:"Iran",f:"🇮🇷",r:"Asien",c:"green",st:"Schah / Oberster Führer",rt:"Präsident",
+ note:"Bis 1979 Monarchie unter dem Schah, seitdem Islamische Republik. Die höchste Macht hat der Oberste Führer, der Präsident führt die Regierung. Die Ministerpräsidenten der Schah-Zeit werden später einzeln ergänzt.",
+ s:[["Mohammad Reza Pahlavi",1941,1979,"Schah"],["Ruhollah Chomeini",1979,1989,"Oberster Führer"],["Ali Chamenei",1989,2026,"Oberster Führer"],["Modschtaba Chamenei",2026,0,"Oberster Führer"]],
+ g:[["Ministerpräsidenten der Schah-Zeit",1945,1979,"u. a. Mohammad Mossadegh 1951–1953 · wird einzeln ergänzt"],["Abolhassan Banisadr",1980,1981],["Ali Chamenei",1981,1989],["Akbar Haschemi Rafsandschani",1989,1997],["Mohammad Chatami",1997,2005],["Mahmud Ahmadinedschad",2005,2013],["Hassan Rohani",2013,2021],["Ebrahim Raisi",2021,2024],["Massud Peseschkian",2024,0]]},
+{id:"ye",n:"Jemen",f:"🇾🇪",r:"Asien",c:"red",st:"Staatsoberhaupt",rt:"Ministerpräsident",
+ note:"Bis 1990 gab es zwei Staaten (Nord- und Südjemen). Seit 2014 herrscht Bürgerkrieg, Teile des Landes kontrollieren die Huthi. Aufgeführt ist die international anerkannte Führung. Frühere Zeiten werden später einzeln ergänzt.",
+ s:[["Nord- und Südjemen getrennt",1945,1978,"wird einzeln ergänzt"],["Ali Abdullah Salih",1978,2012,"bis 1990 Präsident des Nordjemen"],["Abed Rabbo Mansur Hadi",2012,2022,"Präsident"],["Raschad al-Alimi",2022,0,"Vorsitzender des Präsidialrats"]],
+ g:[["Viele Regierungschefs",1990,2026,"wird einzeln ergänzt"],["Schaja az-Zindani",2026,0]]},
+{id:"jo",n:"Jordanien",f:"🇯🇴",r:"Asien",c:"red",st:"König",rt:"Ministerpräsident",
+ note:"Unabhängig seit 1946. Die Ministerpräsidenten wechseln sehr häufig und werden später einzeln ergänzt.",
+ s:[["Abdallah I.",1946,1951],["Talal",1951,1952],["Hussein",1952,1999],["Abdallah II.",1999,0]],
+ g:[["Sehr viele Regierungen",1946,2024,"wird einzeln ergänzt"],["Dschafar Hassan",2024,0]]},
+{id:"kh",n:"Kambodscha",f:"🇰🇭",r:"Asien",c:"blue",st:"Staatsoberhaupt / Machthaber",rt:"Premierminister",
+ note:"Von 1975 bis 1979 Terrorherrschaft der Roten Khmer. Seit 1993 wieder Königreich. Die Regierungschefs vor 1985 werden später einzeln ergänzt.",
+ s:[["Norodom Sihanouk",1941,1970,"König, ab 1960 Staatschef"],["Lon Nol",1970,1975],["Pol Pot",1975,1979,"Rote Khmer, Diktator"],["Heng Samrin",1979,1991],["Norodom Sihanouk",1991,2004,"ab 1993 wieder König"],["Norodom Sihamoni",2004,0,"König"]],
+ g:[["Regierungschefs vor 1985",1945,1985,"wird einzeln ergänzt"],["Hun Sen",1985,2023,"1993–1997 gemeinsam mit Norodom Ranariddh"],["Hun Manet",2023,0]]},
+{id:"kz",n:"Kasachstan",f:"🇰🇿",r:"Asien",c:"blue",st:"Präsident",rt:"Ministerpräsident",
+ note:"Unabhängig seit 1991, davor Teil der Sowjetunion.",
+ s:[["Nursultan Nasarbajew",1990,2019],["Kassym-Schomart Tokajew",2019,0]],
+ g:[["Sergei Tereschtschenko",1991,1994],["Akeschan Kaschegeldin",1994,1997],["Nurlan Balgimbajew",1997,1999],["Kassym-Schomart Tokajew",1999,2002],["Imangali Tasmagambetow",2002,2003],["Danial Achmetow",2003,2007],["Kärim Mässimow",2007,2012],["Serik Achmetow",2012,2014],["Kärim Mässimow",2014,2016],["Baqytschan Saghyntajew",2016,2019],["Asqar Mamin",2019,2022],["Älichan Smajylow",2022,2024],["Olschas Bektenow",2024,0]]},
+{id:"qa",n:"Katar",f:"🇶🇦",r:"Asien",c:"red",st:"Emir",rt:"Premierminister",
+ note:"Unabhängig seit 1971. Bis 1996 führte der Emir die Regierung selbst.",
+ s:[["Ahmad bin Ali Al Thani",1960,1972],["Chalifa bin Hamad Al Thani",1972,1995],["Hamad bin Chalifa Al Thani",1995,2013],["Tamim bin Hamad Al Thani",2013,0]],
+ g:[["Abdullah bin Chalifa Al Thani",1996,2007],["Hamad bin Dschasim Al Thani",2007,2013],["Abdullah bin Nasser Al Thani",2013,2020],["Chalid bin Chalifa Al Thani",2020,2023],["Mohammed bin Abdulrahman Al Thani",2023,0]]},
+{id:"kg",n:"Kirgisistan",f:"🇰🇬",r:"Asien",c:"red",st:"Präsident",
+ note:"Unabhängig seit 1991, davor Teil der Sowjetunion. Seit 2021 führt der Präsident auch die Regierung.",
+ s:[["Askar Akajew",1990,2005],["Kurmanbek Bakijew",2005,2010],["Rosa Otunbajewa",2010,2011],["Almasbek Atambajew",2011,2017],["Sooronbai Dscheenbekow",2017,2020],["Sadyr Dschaparow",2020,0]]},
+{id:"kw",n:"Kuwait",f:"🇰🇼",r:"Asien",c:"green",st:"Emir",rt:"Premierminister",
+ note:"Unabhängig seit 1961. Die Premierminister vor 2024 werden später einzeln ergänzt.",
+ s:[["Abdullah III. as-Salim as-Sabah",1950,1965],["Sabah III. as-Salim as-Sabah",1965,1977],["Dschabir III. al-Ahmad as-Sabah",1977,2006],["Sabah IV. al-Ahmad as-Sabah",2006,2020],["Nawaf al-Ahmad as-Sabah",2020,2023],["Mischal al-Ahmad as-Sabah",2023,0]],
+ g:[["Mehrere Premierminister",1962,2024,"wird einzeln ergänzt"],["Ahmad al-Abdullah as-Sabah",2024,0]]},
+{id:"la",n:"Laos",f:"🇱🇦",r:"Asien",c:"red",st:"König / Parteichef",rt:"Ministerpräsident",
+ note:"Bis 1975 Königreich, seitdem Einparteienstaat: Die Macht liegt beim Parteichef. Die Regierungschefs des Königreichs werden später einzeln ergänzt.",
+ s:[["Sisavang Vong",1946,1959,"König"],["Savang Vatthana",1959,1975,"König"],["Kaysone Phomvihane",1975,1992,"Parteichef"],["Khamtay Siphandone",1992,2006,"Parteichef"],["Choummaly Sayasone",2006,2016,"Parteichef"],["Bounnhang Vorachith",2016,2021,"Parteichef"],["Thongloun Sisoulith",2021,0,"Parteichef und Präsident"]],
+ g:[["Regierungschefs des Königreichs",1945,1975,"u. a. Souvanna Phouma · wird einzeln ergänzt"],["Kaysone Phomvihane",1975,1991],["Khamtay Siphandone",1991,1998],["Sisavath Keobounphanh",1998,2001],["Bounnhang Vorachith",2001,2006],["Bouasone Bouphavanh",2006,2010],["Thongsing Thammavong",2010,2016],["Thongloun Sisoulith",2016,2021],["Phankham Viphavanh",2021,2022],["Sonexay Siphandone",2022,0]]},
+{id:"lb",n:"Libanon",f:"🇱🇧",r:"Asien",c:"red",st:"Präsident",rt:"Ministerpräsident",
+ note:"Die Ministerpräsidenten wechseln sehr häufig und werden später einzeln ergänzt. Das Präsidentenamt war mehrfach längere Zeit unbesetzt.",
+ s:[["Béchara el-Khoury",1943,1952],["Camille Chamoun",1952,1958],["Fuad Schihab",1958,1964],["Charles Helou",1964,1970],["Suleiman Frangieh",1970,1976],["Elias Sarkis",1976,1982],["Amin Gemayel",1982,1988],["Elias Hrawi",1989,1998],["Émile Lahoud",1998,2007],["Michel Sleiman",2008,2014],["Amt unbesetzt",2014,2016],["Michel Aoun",2016,2022],["Amt unbesetzt",2022,2025],["Joseph Aoun",2025,0]],
+ g:[["Sehr viele Regierungen",1945,2025,"wird einzeln ergänzt"],["Nawaf Salam",2025,0]]},
+{id:"my",n:"Malaysia",f:"🇲🇾",r:"Asien",c:"blue",st:"König",rt:"Premierminister",
+ note:"Unabhängig seit 1957. Der König wird alle fünf Jahre aus dem Kreis der Sultane gewählt. Die früheren Könige werden später einzeln ergänzt.",
+ s:[["Wahlkönige (Wechsel alle fünf Jahre)",1957,2024,"wird einzeln ergänzt"],["Ibrahim Iskandar",2024,0,"Sultan von Johor"]],
+ g:[["Tunku Abdul Rahman",1957,1970],["Abdul Razak",1970,1976],["Hussein Onn",1976,1981],["Mahathir Mohamad",1981,2003],["Abdullah Ahmad Badawi",2003,2009],["Najib Razak",2009,2018],["Mahathir Mohamad",2018,2020],["Muhyiddin Yassin",2020,2021],["Ismail Sabri Yaakob",2021,2022],["Anwar Ibrahim",2022,0]]},
+{id:"mv",n:"Malediven",f:"🇲🇻",r:"Asien",c:"green",st:"Staatsoberhaupt",
+ note:"Unabhängig seit 1965, Republik seit 1968. Der Präsident ist zugleich Regierungschef.",
+ s:[["Muhammad Fareed Didi",1954,1968,"Sultan"],["Ibrahim Nasir",1968,1978,"Präsident"],["Maumoon Abdul Gayoom",1978,2008,"Präsident"],["Mohamed Nasheed",2008,2012,"Präsident"],["Mohammed Waheed Hassan",2012,2013,"Präsident"],["Abdulla Yameen",2013,2018,"Präsident"],["Ibrahim Mohamed Solih",2018,2023,"Präsident"],["Mohamed Muizzu",2023,0,"Präsident"]]},
+{id:"mn",n:"Mongolei",f:"🇲🇳",r:"Asien",c:"blue",st:"Machthaber / Präsident",rt:"Ministerpräsident",
+ note:"Bis 1990 kommunistischer Einparteienstaat. Die Regierungschefs von 1990 bis 2021 werden später einzeln ergänzt.",
+ s:[["Chorloogiin Tschoibalsan",1939,1952,"Diktator"],["Jumdschaagiin Tsedenbal",1952,1984,"Parteichef"],["Dschambyn Batmönch",1984,1990,"Parteichef"],["Punsalmaagiin Otschirbat",1990,1997,"Präsident"],["Natsagiin Bagabandi",1997,2005,"Präsident"],["Nambaryn Enchbajar",2005,2009,"Präsident"],["Tsachiagiin Elbegdordsch",2009,2017,"Präsident"],["Chaltmaagiin Battulga",2017,2021,"Präsident"],["Uchnaagiin Chürelsüch",2021,0,"Präsident"]],
+ g:[["Viele Regierungschefs",1990,2021,"wird einzeln ergänzt"],["Luwsannamsrain Ojuun-Erdene",2021,2025],["Gombodschawyn Dsandanschatar",2025,2026],["Njam-Osoryn Utschral",2026,0]]},
+{id:"mm",n:"Myanmar",f:"🇲🇲",r:"Asien",c:"gold",st:"Regierungschef / Machthaber",
+ note:"Unabhängig seit 1948 (früher Birma). Aufgeführt ist, wer das Land tatsächlich regierte. Von 1962 bis 2011 und wieder seit 2021 herrscht das Militär.",
+ s:[["U Nu",1948,1962,"Premierminister; 1958–1960 Übergangsregierung unter Ne Win"],["Ne Win",1962,1988,"Militärherrscher"],["Saw Maung",1988,1992,"Militärherrscher"],["Than Shwe",1992,2011,"Militärherrscher"],["Thein Sein",2011,2016,"Präsident"],["Aung San Suu Kyi",2016,2021,"Staatsberaterin, faktische Regierungschefin"],["Min Aung Hlaing",2021,0,"Militärherrscher, seit 2026 Präsident"]]},
+{id:"np",n:"Nepal",f:"🇳🇵",r:"Asien",c:"red",st:"König / Präsident",rt:"Premierminister",
+ note:"Bis 2008 Königreich, seitdem Republik. Die Premierminister wechseln sehr häufig und werden später einzeln ergänzt.",
+ s:[["Tribhuvan",1911,1955,"König"],["Mahendra",1955,1972,"König"],["Birendra",1972,2001,"König"],["Gyanendra",2001,2008,"König"],["Ram Baran Yadav",2008,2015,"Präsident"],["Bidya Devi Bhandari",2015,2023,"Präsidentin"],["Ram Chandra Paudel",2023,0,"Präsident"]],
+ g:[["Sehr viele Regierungen",1945,2025,"wird einzeln ergänzt"],["Sushila Karki",2025,2026,"Übergangsregierung"],["Balen Shah",2026,0]]},
+{id:"kp",n:"Nordkorea",f:"🇰🇵",r:"Asien",c:"red",st:"Machthaber",rt:"Ministerpräsident",
+ note:"Gegründet 1948. Diktatur der Familie Kim in dritter Generation. Die Ministerpräsidenten vor 2024 werden später einzeln ergänzt.",
+ s:[["Kim Il-sung",1948,1994,"Diktator"],["Kim Jong-il",1994,2011,"Diktator"],["Kim Jong-un",2011,0,"Diktator"]],
+ g:[["Mehrere Ministerpräsidenten",1948,2024,"wird einzeln ergänzt"],["Pak Thae-song",2024,0]]},
+{id:"om",n:"Oman",f:"🇴🇲",r:"Asien",c:"red",st:"Sultan",
+ note:"Der Sultan ist zugleich Regierungschef.",
+ s:[["Said bin Taimur",1932,1970],["Qabus bin Said",1970,2020],["Haitham bin Tariq",2020,0]]},
+{id:"tl",n:"Osttimor",f:"🇹🇱",r:"Asien",c:"red",st:"Präsident",rt:"Premierminister",
+ note:"Unabhängig seit 2002, davor von Indonesien besetzt.",
+ s:[["Xanana Gusmão",2002,2007],["José Ramos-Horta",2007,2012],["Taur Matan Ruak",2012,2017],["Francisco Guterres",2017,2022],["José Ramos-Horta",2022,0]],
+ g:[["Marí Alkatiri",2002,2006],["José Ramos-Horta",2006,2007],["Xanana Gusmão",2007,2015],["Rui Maria de Araújo",2015,2017],["Marí Alkatiri",2017,2018],["Taur Matan Ruak",2018,2023],["Xanana Gusmão",2023,0]]},
+{id:"pk",n:"Pakistan",f:"🇵🇰",r:"Asien",c:"green",st:"Staatsoberhaupt",rt:"Premierminister",
+ note:"Unabhängig seit 1947. Mehrmals herrschte das Militär. In diesen Zeiten gab es keinen oder nur einen machtlosen Premierminister.",
+ s:[["Muhammad Ali Jinnah",1947,1948,"Generalgouverneur, Staatsgründer"],["Khawaja Nazimuddin",1948,1951,"Generalgouverneur"],["Ghulam Muhammad",1951,1955,"Generalgouverneur"],["Iskander Mirza",1955,1958,"ab 1956 Präsident"],["Muhammad Ayub Khan",1958,1969,"Militärherrscher"],["Yahya Khan",1969,1971,"Militärherrscher"],["Zulfikar Ali Bhutto",1971,1973,"Präsident"],["Fazal Elahi Chaudhry",1973,1978,"Präsident"],["Mohammed Zia-ul-Haq",1978,1988,"Militärherrscher (an der Macht seit 1977)"],["Ghulam Ishaq Khan",1988,1993,"Präsident"],["Farooq Leghari",1993,1997,"Präsident"],["Rafiq Tarar",1998,2001,"Präsident"],["Pervez Musharraf",2001,2008,"Militärherrscher (an der Macht seit 1999)"],["Asif Ali Zardari",2008,2013,"Präsident"],["Mamnoon Hussain",2013,2018,"Präsident"],["Arif Alvi",2018,2024,"Präsident"],["Asif Ali Zardari",2024,0,"Präsident"]],
+ g:[["Liaquat Ali Khan",1947,1951],["Mehrere Regierungschefs",1951,1958,"wird einzeln ergänzt"],["Militärherrschaft ohne Premierminister",1958,1973],["Zulfikar Ali Bhutto",1973,1977],["Militärherrschaft unter Zia-ul-Haq",1977,1985],["Muhammad Khan Junejo",1985,1988],["Benazir Bhutto",1988,1990],["Nawaz Sharif",1990,1993],["Benazir Bhutto",1993,1996],["Nawaz Sharif",1997,1999],["Militärherrschaft unter Musharraf",1999,2002],["Zafarullah Khan Jamali",2002,2004],["Shaukat Aziz",2004,2007],["Yousaf Raza Gilani",2008,2012],["Raja Pervaiz Ashraf",2012,2013],["Nawaz Sharif",2013,2017],["Shahid Khaqan Abbasi",2017,2018],["Imran Khan",2018,2022],["Shehbaz Sharif",2022,2023],["Anwaar-ul-Haq Kakar",2023,2024,"Übergang"],["Shehbaz Sharif",2024,0]]},
+{id:"ps",n:"Palästina",f:"🇵🇸",r:"Asien",c:"green",st:"Präsident",rt:"Ministerpräsident",
+ note:"Die Palästinensische Autonomiebehörde besteht seit 1994. Palästina wird von vielen, aber nicht von allen Staaten als Staat anerkannt. Die Ministerpräsidenten vor 2024 werden später einzeln ergänzt.",
+ s:[["Jassir Arafat",1994,2004],["Mahmud Abbas",2005,0]],
+ g:[["Mehrere Ministerpräsidenten",2003,2024,"wird einzeln ergänzt"],["Mohammad Mustafa",2024,0]]},
+{id:"ph",n:"Philippinen",f:"🇵🇭",r:"Asien",c:"blue",st:"Präsident",
+ note:"Unabhängig seit 1946. Der Präsident ist zugleich Regierungschef.",
+ s:[["Sergio Osmeña",1944,1946],["Manuel Roxas",1946,1948],["Elpidio Quirino",1948,1953],["Ramon Magsaysay",1953,1957],["Carlos P. Garcia",1957,1961],["Diosdado Macapagal",1961,1965],["Ferdinand Marcos",1965,1986,"ab 1972 Diktatur"],["Corazon Aquino",1986,1992],["Fidel Ramos",1992,1998],["Joseph Estrada",1998,2001],["Gloria Macapagal Arroyo",2001,2010],["Benigno Aquino III.",2010,2016],["Rodrigo Duterte",2016,2022],["Ferdinand „Bongbong“ Marcos Jr.",2022,0]]},
+{id:"sg",n:"Singapur",f:"🇸🇬",r:"Asien",c:"red",st:"Präsident",rt:"Premierminister",
+ note:"Unabhängig seit 1965. Die Regierungsmacht liegt beim Premierminister.",
+ s:[["Yusof Ishak",1965,1970],["Benjamin Sheares",1971,1981],["Devan Nair",1981,1985],["Wee Kim Wee",1985,1993],["Ong Teng Cheong",1993,1999],["S. R. Nathan",1999,2011],["Tony Tan",2011,2017],["Halimah Yacob",2017,2023],["Tharman Shanmugaratnam",2023,0]],
+ g:[["Lee Kuan Yew",1959,1990],["Goh Chok Tong",1990,2004],["Lee Hsien Loong",2004,2024],["Lawrence Wong",2024,0]]},
+{id:"lk",n:"Sri Lanka",f:"🇱🇰",r:"Asien",c:"orange",st:"Regierungschef / Präsident",
+ note:"Unabhängig seit 1948 (früher Ceylon). Aufgeführt ist, wer das Land regierte: bis 1978 der Premierminister, danach der Präsident. Eine sehr kurze Regierung im Jahr 1960 fehlt noch.",
+ s:[["D. S. Senanayake",1948,1952,"Premierminister"],["Dudley Senanayake",1952,1953,"Premierminister"],["John Kotelawala",1953,1956,"Premierminister"],["S. W. R. D. Bandaranaike",1956,1959,"Premierminister"],["Wijeyananda Dahanayake",1959,1960,"Premierminister"],["Sirimavo Bandaranaike",1960,1965,"erste Premierministerin der Welt"],["Dudley Senanayake",1965,1970,"Premierminister"],["Sirimavo Bandaranaike",1970,1977,"Premierministerin"],["J. R. Jayewardene",1977,1989,"ab 1978 Präsident"],["Ranasinghe Premadasa",1989,1993,"Präsident"],["D. B. Wijetunga",1993,1994,"Präsident"],["Chandrika Kumaratunga",1994,2005,"Präsidentin"],["Mahinda Rajapaksa",2005,2015,"Präsident"],["Maithripala Sirisena",2015,2019,"Präsident"],["Gotabaya Rajapaksa",2019,2022,"Präsident"],["Ranil Wickremesinghe",2022,2024,"Präsident"],["Anura Kumara Dissanayake",2024,0,"Präsident"]]},
+{id:"kr",n:"Südkorea",f:"🇰🇷",r:"Asien",c:"blue",st:"Präsident",
+ note:"Gegründet 1948. Der Präsident führt die Regierung. Bis 1987 herrschten lange Zeit Militärregierungen. Geschäftsführende Präsidenten sind nicht aufgeführt.",
+ s:[["Rhee Syng-man",1948,1960],["Yun Bo-seon",1960,1962],["Park Chung-hee",1962,1979,"Militärherrscher (an der Macht seit 1961)"],["Choi Kyu-hah",1979,1980],["Chun Doo-hwan",1980,1988,"Militärherrscher"],["Roh Tae-woo",1988,1993],["Kim Young-sam",1993,1998],["Kim Dae-jung",1998,2003],["Roh Moo-hyun",2003,2008],["Lee Myung-bak",2008,2013],["Park Geun-hye",2013,2017],["Moon Jae-in",2017,2022],["Yoon Suk-yeol",2022,2025],["Lee Jae-myung",2025,0]]},
+{id:"sy",n:"Syrien",f:"🇸🇾",r:"Asien",c:"green",st:"Präsident",
+ note:"Unabhängig seit 1946. Die vielen Präsidenten und Putsche bis 1970 werden später einzeln ergänzt. Ende 2024 wurde Baschar al-Assad gestürzt.",
+ s:[["Viele Präsidenten und Putsche",1946,1970,"1958–1961 mit Ägypten vereinigt"],["Hafiz al-Assad",1970,2000,"Diktator"],["Baschar al-Assad",2000,2024,"Diktator"],["Ahmed asch-Scharaa",2024,0,"seit 2025 Übergangspräsident"]]},
+{id:"tj",n:"Tadschikistan",f:"🇹🇯",r:"Asien",c:"green",st:"Präsident",rt:"Ministerpräsident",
+ note:"Unabhängig seit 1991, davor Teil der Sowjetunion. Die Regierungschefs vor 2013 werden später einzeln ergänzt.",
+ s:[["Rahmon Nabijew",1991,1992],["Emomalij Rahmon",1992,0]],
+ g:[["Mehrere Regierungschefs",1991,2013,"wird einzeln ergänzt"],["Qohir Rasulsoda",2013,0]]},
+{id:"tw",n:"Taiwan",f:"🇹🇼",r:"Asien",c:"blue",st:"Präsident",rt:"Regierungschef",
+ note:"Die Regierung der Republik China zog sich 1949 nach Taiwan zurück. Die meisten Staaten erkennen Taiwan nicht als eigenen Staat an. Die Regierungschefs vor 2024 werden später einzeln ergänzt.",
+ s:[["Chiang Kai-shek",1949,1975,"Diktator"],["Yen Chia-kan",1975,1978],["Chiang Ching-kuo",1978,1988],["Lee Teng-hui",1988,2000],["Chen Shui-bian",2000,2008],["Ma Ying-jeou",2008,2016],["Tsai Ing-wen",2016,2024],["Lai Ching-te",2024,0]],
+ g:[["Viele Regierungschefs",1949,2024,"wird einzeln ergänzt"],["Cho Jung-tai",2024,0]]},
+{id:"th",n:"Thailand",f:"🇹🇭",r:"Asien",c:"blue",st:"König",rt:"Premierminister",
+ note:"Die vielen Regierungen und Militärputsche bis 2001 werden später einzeln ergänzt.",
+ s:[["Ananda Mahidol (Rama VIII.)",1935,1946],["Bhumibol Adulyadej (Rama IX.)",1946,2016],["Maha Vajiralongkorn (Rama X.)",2016,0]],
+ g:[["Viele Regierungen und Militärputsche",1945,2001,"wird einzeln ergänzt"],["Thaksin Shinawatra",2001,2006],["Militär- und kurze Regierungen",2006,2008],["Abhisit Vejjajiva",2008,2011],["Yingluck Shinawatra",2011,2014],["Prayut Chan-o-cha",2014,2023,"nach dem Militärputsch 2014"],["Srettha Thavisin",2023,2024],["Paetongtarn Shinawatra",2024,2025],["Anutin Charnvirakul",2025,0]]},
+{id:"tm",n:"Turkmenistan",f:"🇹🇲",r:"Asien",c:"green",st:"Präsident",
+ note:"Unabhängig seit 1991, davor Teil der Sowjetunion. Der Präsident ist zugleich Regierungschef.",
+ s:[["Saparmyrat Nyýazow",1990,2006,"Diktator"],["Gurbanguly Berdimuhamedow",2006,2022],["Serdar Berdimuhamedow",2022,0]]},
+{id:"uz",n:"Usbekistan",f:"🇺🇿",r:"Asien",c:"blue",st:"Präsident",rt:"Ministerpräsident",
+ note:"Unabhängig seit 1991, davor Teil der Sowjetunion.",
+ s:[["Islam Karimow",1990,2016],["Schawkat Mirsijojew",2016,0]],
+ g:[["Abdulhashim Mutalov",1992,1995],["Oʻtkir Sultonov",1995,2003],["Schawkat Mirsijojew",2003,2016],["Abdulla Aripov",2016,0]]},
+{id:"ae",n:"Vereinigte Arabische Emirate",f:"🇦🇪",r:"Asien",c:"green",st:"Präsident",rt:"Premierminister",
+ note:"Gegründet 1971. Präsident ist der Herrscher von Abu Dhabi, Premierminister der Herrscher von Dubai.",
+ s:[["Zayid bin Sultan Al Nahyan",1971,2004],["Chalifa bin Zayid Al Nahyan",2004,2022],["Mohammed bin Zayid Al Nahyan",2022,0]],
+ g:[["Maktum bin Raschid Al Maktum",1971,1979],["Raschid bin Said Al Maktum",1979,1990],["Maktum bin Raschid Al Maktum",1990,2006],["Mohammed bin Raschid Al Maktum",2006,0]]},
+{id:"vn",n:"Vietnam",f:"🇻🇳",r:"Asien",c:"red",st:"Machthaber (Parteichef)",rt:"Ministerpräsident",
+ note:"Bis 1975 war das Land geteilt. Aufgeführt ist Nordvietnam und ab 1976 das vereinte Vietnam. Die Macht liegt beim Parteichef. Südvietnam (1955–1975) wird später ergänzt.",
+ s:[["Ho Chi Minh",1945,1969,"Präsident Nordvietnams"],["Lê Duẩn",1969,1986],["Trường Chinh",1986,1986],["Nguyễn Văn Linh",1986,1991],["Đỗ Mười",1991,1997],["Lê Khả Phiêu",1997,2001],["Nông Đức Mạnh",2001,2011],["Nguyễn Phú Trọng",2011,2024],["Tô Lâm",2024,0,"seit 2026 auch Präsident"]],
+ g:[["Phạm Văn Đồng",1955,1987],["Phạm Hùng",1987,1988],["Đỗ Mười",1988,1991],["Võ Văn Kiệt",1991,1997],["Phan Văn Khải",1997,2006],["Nguyễn Tấn Dũng",2006,2016],["Nguyễn Xuân Phúc",2016,2021],["Phạm Minh Chính",2021,2026],["Lê Minh Hưng",2026,0]]}
 ];
 var NOW=2026,$=function(i){return document.getElementById(i)},esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
 L.sort(function(a,b){return a.n.localeCompare(b.n,"de")});
@@ -428,7 +602,7 @@ $("ym").onclick=function(){$("yr").value=Math.max(1945,+$("yr").value-1);year()}
 $("yp").onclick=function(){$("yr").value=Math.min(NOW,+$("yr").value+1);year()};
 $("ylist").onclick=function(e){var t=e.target.closest(".yrow");if(t)location.hash="land-"+t.dataset.id};
 
-$("count").textContent=L.length+" Länder · Europa komplett · Stand 12.12.2026";
+$("count").textContent=L.length+" Länder · Europa und Asien komplett · Stand 12.12.2026";
 try{if(/(^|\/\/)start\.kompassapps\.de/.test(document.referrer)||sessionStorage.getItem("von-start")){sessionStorage.setItem("von-start","1");$("home").style.display="inline-flex"}}catch(e){}
 chips();grid();year();route();
 </script>
