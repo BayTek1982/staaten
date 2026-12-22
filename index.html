@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bayazit Staats-Chronik</title>
+<meta name="description" content="Wer regierte wann? Staatsoberhäupter und Regierungschefs seit 1945.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Bayazit Staats-Chronik">
+<meta property="og:description" content="Wer regierte wann? Staatsoberhäupter und Regierungschefs seit 1945.">
+<meta property="og:url" content="https://staaten.kompassapps.de/">
+<meta property="og:image" content="https://staaten.kompassapps.de/vorschau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#05080d">
 <link rel="icon" href="icons/staaten-192.png">
@@ -606,5 +616,6 @@ $("count").textContent=L.length+" Länder · Europa und Asien komplett · Stand 
 try{if(/(^|\/\/)start\.kompassapps\.de/.test(document.referrer)||sessionStorage.getItem("von-start")){sessionStorage.setItem("von-start","1");$("home").style.display="inline-flex"}}catch(e){}
 chips();grid();year();route();
 </script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:"&&/kompassapps\.de$/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(function(){})</script>
 </body>
 </html>
