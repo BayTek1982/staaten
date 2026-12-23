@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bayazit Staats-Chronik</title>
-<meta name="description" content="Wer regierte wann? Staatsoberhäupter und Regierungschefs seit 1945.">
+<meta name="claude:search" content="Bayazit Staats-Chronik: Nachschlagewerk der Staatsoberhäupter und Regierungschefs aller 197 Länder seit 1945. Man sucht ein Land oder eine Person, fragt nach einem Jahr, tippt auf die Weltkarte, liest über Deutschland und Diktatoren oder spielt ein Quiz. Dunkles Kompass-Dark-Design mit Kacheln, Flaggen und Design-Umschalter.">
+<meta name="description" content="Wer regierte wann? Staatsoberhäupter und Regierungschefs aller 197 Länder seit 1945.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:title" content="Bayazit Staats-Chronik">
-<meta property="og:description" content="Wer regierte wann? Staatsoberhäupter und Regierungschefs seit 1945.">
+<meta property="og:description" content="Wer regierte wann? Staatsoberhäupter und Regierungschefs aller 197 Länder seit 1945.">
 <meta property="og:url" content="https://staaten.kompassapps.de/">
 <meta property="og:image" content="https://staaten.kompassapps.de/vorschau.jpg">
 <meta property="og:image:width" content="1200">
@@ -18,603 +19,245 @@
 <meta name="theme-color" content="#05080d">
 <link rel="icon" href="icons/staaten-192.png">
 <link rel="apple-touch-icon" href="icons/staaten-192.png">
-<meta name="claude:search" content="Bayazit Staats-Chronik: Nachschlagewerk der Staatsoberhäupter und Regierungschefs seit 1945. Man sucht ein Land, sieht die Zeitleiste der Präsidenten, Kanzler, Könige und Premierminister oder fragt, wer in einem bestimmten Jahr regierte. Dunkles Kompass-Dark-Design mit Kacheln und Design-Umschalter; eine Art Almanach der Weltpolitik.">
 <script>try{var t=localStorage.getItem('kompass-theme')||'dark';if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root,[data-theme=dark]{--bg:#05080d;--surface:#0f1620;--panel:#0b1118;--line:#1b2532;--line-strong:#36465b;--ink:#dfe6ef;--ink-soft:#b9c4d2;--ink-muted:#7f8b9c;--green:#1fcf8f;--red:#f0605d;--gold:#f5c542;--blue:#4c9aff;--purple:#b388ff;--orange:#ff9f43;--on-gold:#1b1505;--on-green:#03140d}
 [data-theme=light]{--bg:#f3f5f9;--surface:#fff;--panel:#eef2f7;--line:#dde3ec;--line-strong:#b7c2d1;--ink:#131a26;--ink-soft:#3d4757;--ink-muted:#5d6879;--green:#087f5b;--red:#c62f2c;--gold:#946200;--blue:#1a66c9;--purple:#7445cc;--orange:#b45000;--on-gold:#fff;--on-green:#fff}
-[data-theme=midnight]{--bg:#060a1c;--surface:#0e1530;--panel:#0a1026;--line:#1c2750;--line-strong:#394a85}
-[data-theme=gray]{--bg:#17191c;--surface:#22252a;--panel:#1c1f23;--line:#33373e;--line-strong:#525862}
+[data-theme=midnight]{--bg:#060a1c;--surface:#0e1530;--panel:#0a1026;--line:#1c2750;--line-strong:#394a85;--ink-muted:#8995b5}
+[data-theme=gray]{--bg:#17191c;--surface:#22252a;--panel:#1c1f23;--line:#33373e;--line-strong:#525862;--ink-muted:#969fac}
 [data-theme=black]{--bg:#000;--surface:#0a0a0a;--panel:#050505;--line:#1e1e1e;--line-strong:#3a3a3a}
 [data-theme=sepia]{--bg:#f1e7d3;--surface:#faf3e3;--panel:#eadfc8;--line:#d9cbae;--line-strong:#b3a17d;--ink:#2e2416;--ink-soft:#4d3f2b;--ink-muted:#6b5a41;--green:#0b6b4c;--red:#a8302a;--gold:#7d5200;--blue:#1d5aa8;--purple:#6a3fb0;--orange:#9a4500;--on-gold:#fff;--on-green:#fff}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
-.wrap{max-width:1040px;margin:0 auto;padding:14px 14px 40px}
-button,input,select{font:inherit;color:inherit}
-.label{font:700 11px/1.3 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted)}
+.wrap{max-width:1040px;margin:0 auto;padding:12px 12px 40px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.m,.label,h1,h2,h3,h4,.btn,.nav a{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.label{font-weight:700;font-size:11px;line-height:1.35;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted)}
+.fl{display:inline-block;flex:none;width:1.333em;height:1em;font-size:30px;border-radius:.12em;background:url(flaggen.webp) no-repeat;background-size:1500% 1400%;box-shadow:0 0 0 1px var(--line)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.brand{font:800 15px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.03em;text-transform:uppercase;color:inherit;text-decoration:none;white-space:nowrap}.brand b{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:700;font-size:12px;white-space:nowrap;text-decoration:none;color:inherit}
+.btn:hover{border-color:var(--line-strong)}.btn.on{background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
+.tmenu{display:none;flex-wrap:wrap;gap:8px;padding:12px;margin-bottom:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.tmenu.open{display:flex}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:16px}
+.nav a{display:flex;align-items:center;justify-content:center;min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:700;font-size:10.5px;text-decoration:none;color:inherit;text-align:center}
+.nav a.on{background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
+@media(max-width:359px){.nav a{font-size:9.8px}}
+@media(min-width:620px){.nav{grid-template-columns:repeat(8,1fr)}}
+h1{font-weight:800;font-size:clamp(22px,6vw,36px);line-height:1.12;letter-spacing:.02em;text-transform:uppercase;margin:4px 0 6px}
+.lead{color:var(--ink-soft);margin:0 0 14px;max-width:760px}
+.view{display:none}.view.on{display:block}
+.search{width:100%;min-height:46px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);margin-bottom:10px}
+.search:focus{outline:none;border-color:var(--gold)}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.chips .btn{border-radius:999px;font-size:11px;min-height:38px;padding:0 12px}.chips .btn.on{background:var(--panel);color:var(--gold)}
+.grid{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}}
+.tile{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;align-content:start;text-align:left;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:14px;padding:11px 12px;transition:transform .15s,border-color .15s}
+.tile:hover{transform:translateY(-2px);border-color:var(--c)}
+.tile h3{margin:0 0 2px;font-weight:800;font-size:15.5px;line-height:1.2;text-transform:uppercase;color:var(--c);overflow-wrap:anywhere}
+.tile p{margin:0;color:var(--ink-soft);font-size:13px;line-height:1.4}
+.pers{border-left-color:var(--gold)}.pers h3{color:var(--ink);text-transform:none;font-family:Inter,system-ui,sans-serif;font-size:16px;font-weight:700}
+.zw{margin:16px 0 8px}.empty{color:var(--ink-muted);padding:16px 0}
+.dhead{display:flex;align-items:center;gap:14px;margin:12px 0 8px}.dhead .fl{font-size:44px}.dhead h2{margin:0;font-weight:800;font-size:clamp(20px,5.4vw,32px);line-height:1.12;text-transform:uppercase;overflow-wrap:anywhere}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 15px;color:var(--ink-soft);margin:10px 0}
+.cols{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}@media(min-width:680px){.cols{grid-template-columns:1fr 1fr}.cols.eins{grid-template-columns:1fr}}
+.sec h4{margin:12px 0 8px;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.row{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 13px;margin-bottom:7px}
+.row.now{border-color:var(--green)}.row.hit{outline:2px solid var(--gold)}
+.yrs{font:800 12.5px "JetBrains Mono",ui-monospace,monospace;color:var(--c)}.nm{font-weight:700;font-size:16px;line-height:1.3;margin-top:1px}.sub{color:var(--ink-muted);font-size:13px}
+.bar{height:4px;border-radius:4px;background:var(--panel);margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c);border-radius:4px}
+.pill{display:inline-block;margin-left:7px;padding:1px 6px;border:1px solid var(--green);color:var(--green);border-radius:6px;font:700 10px "JetBrains Mono",ui-monospace,monospace}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.ynum{font:800 42px/1 "JetBrains Mono",ui-monospace,monospace;color:var(--gold)}
+.yctl{display:flex;gap:10px;align-items:center;margin-top:10px}.yctl input{flex:1;min-width:0;accent-color:var(--gold);min-height:38px}.yctl .btn{min-width:46px;min-height:46px;font-size:18px;padding:0}
+#karte svg{display:block;width:100%;height:auto;background:var(--panel);border-radius:12px}
+#karte path{fill:var(--line-strong);stroke:var(--panel);stroke-width:.6;vector-effect:non-scaling-stroke}#karte path[data-id]{cursor:pointer;fill:var(--c);opacity:.72}#karte path[data-id]:hover,#karte path.on{opacity:1;stroke:var(--ink);stroke-width:1.6}
+.opt{display:block;width:100%;text-align:left;min-height:48px;padding:10px 14px;margin-bottom:8px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:600}
+.opt.ok{background:var(--green);color:var(--on-green)}.opt.no{border-color:var(--red);color:var(--red)}
+.fakt{margin:6px 0 0;color:var(--ink-soft)}.fakt b{color:var(--ink)}
+.info h4{margin:0 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}.info p,.info ul{margin:0;color:var(--ink-soft)}.info ul{padding-left:18px}
+.src{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}.endnote{color:var(--ink-muted);font-size:13px;margin-top:22px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+@media(min-width:900px){
+body{font-size:17px}.wrap{max-width:1360px;padding:24px 32px 64px}.brand{font-size:20px}.label{font-size:12.5px}h1{font-size:42px}.lead{font-size:18.5px}
+.btn{font-size:14.5px;min-height:46px;padding:0 20px}.nav{gap:10px}.nav a{font-size:14px;min-height:48px}.chips .btn{font-size:13.5px;min-height:44px;padding:0 16px}.search{font-size:17.5px;min-height:54px;padding:0 18px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}.tile{padding:18px;gap:16px}.tile .fl{font-size:44px}.tile h3{font-size:19px}.tile p{font-size:15.5px}.pers h3{font-size:19px}
+.dhead .fl{font-size:66px}.note{font-size:17px;padding:16px 20px}.cols{gap:24px}.sec h4{font-size:15.5px}.row{padding:14px 18px}.yrs{font-size:15px}.nm{font-size:19px}.sub{font-size:14.5px}
+.box{padding:22px}.ynum{font-size:62px}.info h4{font-size:15px}.opt{font-size:17px;min-height:56px}.endnote{font-size:14.5px}}
 </style>
 </head>
 <body>
 <div class="wrap">
+<a id="home" class="btn" href="https://start.kompassapps.de/" style="display:none;margin-bottom:10px">‹ Startseite</a>
+<header class="head"><a class="brand" href="#laender">Bayazit <b>Staats-Chronik</b></a><button class="btn" id="tbtn" aria-expanded="false">◐ Design</button></header>
+<div class="tmenu" id="tmenu"><button class="btn" data-t="auto">◐ Auto</button><button class="btn" data-t="light">☀ Hell</button><button class="btn" data-t="dark">☾ Dunkel</button><button class="btn" data-t="midnight">Mitternacht</button><button class="btn" data-t="gray">Grau</button><button class="btn" data-t="black">Schwarz</button><button class="btn" data-t="sepia">Sepia</button></div>
+<nav class="nav" id="nav"><a href="#laender">Länder</a><a href="#jahr">Jahr</a><a href="#karte-welt">Karte</a><a href="#deutschland">Deutschland</a><a href="#diktatoren">Diktatoren</a><a href="#rekorde">Rekorde</a><a href="#quiz">Quiz</a><a href="#info">Info</a></nav>
 
-<style>
-.head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.brand{font:800 15px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
-.brand b{color:var(--gold)}
-.tbtn{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font:700 12px "JetBrains Mono",ui-monospace,monospace;cursor:pointer}
-.tbtn:hover{border-color:var(--line-strong)}
-.tmenu{display:none;flex-wrap:wrap;gap:8px;padding:12px;margin-bottom:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-.tmenu.open{display:flex}
-.tmenu button{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font:700 12px "JetBrains Mono",ui-monospace,monospace;cursor:pointer}
-.tmenu button.on{background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
-</style>
-<a id="home" href="https://start.kompassapps.de/" class="tbtn" style="display:none;align-items:center;text-decoration:none;color:inherit;margin-bottom:12px;width:max-content">‹ Startseite</a>
-<header class="head">
-  <div class="brand">Bayazit <b>Staats-Chronik</b></div>
-  <button class="tbtn" id="tbtn" aria-expanded="false">◐ Design</button>
-</header>
-<div class="tmenu" id="tmenu">
-  <button data-t="auto">◐ Auto</button><button data-t="light">☀ Hell</button><button data-t="dark">☾ Dunkel</button><button data-t="midnight">Mitternacht</button><button data-t="gray">Grau</button><button data-t="black">Schwarz</button><button data-t="sepia">Sepia</button>
-</div>
+<section class="view on" id="v-laender"><div class="label" id="count"></div><h1>Wer regierte wann?</h1>
+<input class="search" id="q" type="search" placeholder="Land oder Person suchen" aria-label="Land oder Person suchen" autocomplete="off">
+<div class="chips" id="chips"></div><div id="hits"></div><div class="grid" id="grid"></div></section>
 
-<style>
-h1{font:800 clamp(24px,6vw,36px)/1.1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.03em;text-transform:uppercase;margin:6px 0 8px}
-.lead{color:var(--ink-soft);font-size:15.5px;margin:0 0 16px;max-width:680px}
-.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
-.tabs button{min-height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font:700 12px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
-.tabs button.on{background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
-.view{display:none}.view.on{display:block}
-</style>
-<div id="top">
-  <div class="label" id="count">Europa und Asien komplett · Stand 12.12.2026</div>
-  <h1>Wer regierte wann?</h1>
-  <p class="lead">Staatsoberhäupter und Regierungschefs seit 1945. Tippe ein Land an oder frage nach einem Jahr.</p>
-  <nav class="tabs">
-    <button data-v="laender" class="on">Länder</button>
-    <button data-v="jahr">Jahr</button>
-    <button data-v="info">Info</button>
-  </nav>
-</div>
-
-<style>
-.search{width:100%;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);margin-bottom:10px}
-.search:focus{outline:none;border-color:var(--gold)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.chips button{min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font:700 11px "JetBrains Mono",ui-monospace,monospace;cursor:pointer}
-.chips button.on{border-color:var(--gold);color:var(--gold)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
-.tile{position:relative;overflow:hidden;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;cursor:pointer;transition:transform .15s,border-color .15s;border-top:3px solid var(--c)}
-.tile:hover{transform:translateY(-2px);border-color:var(--c)}
-.tile .flag{position:absolute;right:14px;top:10px;font-size:40px;line-height:1}
-.tile h3{margin:4px 0 8px;font:800 19px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.03em;text-transform:uppercase;color:var(--c);padding-right:56px}
-.tile p{margin:0;color:var(--ink-soft);font-size:13.5px}
-.tile .foot{display:flex;justify-content:space-between;margin-top:12px;color:var(--ink-muted)}
-.tile .foot span:last-child{color:var(--c);font-weight:800}
-.empty{color:var(--ink-muted);padding:20px 0}
-</style>
-<section class="view on" id="v-laender">
-  <input class="search" id="q" type="search" placeholder="Land oder Name suchen, z. B. Türkei oder Adenauer" aria-label="Suche">
-  <div class="chips" id="chips"></div>
-  <div class="grid" id="grid"></div>
-</section>
-
-<style>
-.back{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font:700 12px "JetBrains Mono",ui-monospace,monospace;cursor:pointer;margin-bottom:14px}
-.dhead{display:flex;align-items:center;gap:14px;margin-bottom:6px}
-.dhead .flag{font-size:46px;line-height:1}
-.dhead h2{margin:0;font:800 clamp(22px,5.5vw,32px)/1.1 "JetBrains Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.03em}
-.note{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;color:var(--ink-soft);margin:12px 0}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;align-items:start}
-.sec h4{margin:14px 0 10px;font:800 13px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
-.row{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
-.row.now{border-color:var(--green)}
-.row .yrs{font:800 13px "JetBrains Mono",ui-monospace,monospace;color:var(--c)}
-.row .nm{font-weight:700;font-size:16px;margin-top:2px}
-.row .sub{color:var(--ink-muted);font-size:13px}
-.row .bar{height:4px;border-radius:4px;background:var(--panel);margin-top:8px;overflow:hidden}
-.row .bar i{display:block;height:100%;background:var(--c);border-radius:4px}
-.pill{display:inline-block;margin-left:8px;padding:1px 7px;border:1px solid var(--green);color:var(--green);border-radius:6px;font:700 10px "JetBrains Mono",ui-monospace,monospace;vertical-align:middle}
-</style>
 <section class="view" id="v-detail"></section>
 
-<style>
-.ybox{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
-.ynum{font:800 44px/1 "JetBrains Mono",ui-monospace,monospace;color:var(--gold)}
-.yctl{display:flex;gap:10px;align-items:center;margin-top:12px}
-.yctl input[type=range]{flex:1;accent-color:var(--gold);min-height:38px}
-.yctl button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font:800 18px "JetBrains Mono",ui-monospace,monospace;cursor:pointer}
-.yrow{display:grid;grid-template-columns:34px 1fr;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
-.yrow .f{font-size:26px;line-height:1.2}
-.yrow b{font:800 13px "JetBrains Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.05em}
-.yrow div div{color:var(--ink-soft);font-size:13.5px}
-.yrow em{font-style:normal;color:var(--ink-muted)}
-</style>
-<section class="view" id="v-jahr">
-  <div class="ybox">
-    <div class="label">Wer regierte im Jahr …</div>
-    <div class="ynum" id="ynum">1989</div>
-    <div class="yctl"><button id="ym" aria-label="Jahr zurück">‹</button><input id="yr" type="range" min="1945" max="2026" value="1989" aria-label="Jahr"><button id="yp" aria-label="Jahr vor">›</button></div>
-  </div>
-  <div id="ylist"></div>
-</section>
+<section class="view" id="v-jahr"><div class="box"><div class="label">Wer regierte im Jahr …</div><div class="ynum" id="ynum"></div><div class="yctl"><button class="btn" id="ym" aria-label="Jahr zurück">‹</button><input id="yr" type="range" min="1945" max="2026" aria-label="Jahr"><button class="btn" id="yp" aria-label="Jahr vor">›</button></div></div>
+<input class="search" id="yq" type="search" placeholder="Land suchen" aria-label="Land in der Jahresliste suchen" autocomplete="off"><div class="chips" id="ychips"></div><div class="label" id="yzahl" style="margin-bottom:8px"></div><div class="grid" id="ylist"></div></section>
 
-<style>
-.info{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
-.info h4{margin:0 0 6px;font:800 13px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
-.info p,.info ul{margin:0;color:var(--ink-soft)}.info ul{padding-left:18px}
-.endnote{color:var(--ink-muted);font-size:13px;margin-top:22px}
-</style>
-<section class="view" id="v-info">
-  <div class="info"><h4 style="color:var(--blue)">Was ist drin?</h4><p>Die App enthält 101 Länder mit ihren Staatsoberhäuptern und Regierungschefs von 1945 bis heute. Europa und Asien sind vollständig, aus den anderen Kontinenten sind die größten Länder dabei. Die übrigen Länder kommen Kontinent für Kontinent dazu, danach Deutschland ausführlich (alle Kabinette, DDR, Ministerpräsidenten der Bundesländer) und der Bereich Diktatoren.</p></div>
-  <div class="info"><h4 style="color:var(--gold)">So sind die Daten gemeint</h4><ul><li>Angegeben sind Jahre, keine Tagesdaten. Im Wechseljahr stehen deshalb zwei Namen.</li><li>Sehr kurze Übergangsregierungen sind teils zusammengefasst oder weggelassen. Das steht dann beim Land.</li><li>Die aktuellen Amtsinhaber wurden am 12.12.2026 geprüft.</li></ul></div>
-  <div class="info"><h4 style="color:var(--green)">Stand</h4><p>12. Dezember 2026. Ämter wechseln laufend – bei wichtigen Entscheidungen bitte eine aktuelle Quelle prüfen.</p></div>
-</section>
+<section class="view" id="v-karte-welt"><h1>Weltkarte</h1><p class="lead">Tippe auf ein Land. Kleine Inselstaaten findest du unter „Länder“.</p><div class="chips" id="kchips"></div><div class="box" id="karte"></div><div id="kinfo"></div></section>
 
-<style>
-@media (min-width:900px){
-body{font-size:17px}.wrap{max-width:1360px;padding:26px 32px 64px}
-.brand{font-size:20px}.label{font-size:12.5px}h1{font-size:44px}.lead{font-size:18.5px;max-width:820px}
-.tabs button,.tbtn,.tmenu button,.back{font-size:14.5px;min-height:48px;padding:0 22px}
-.chips button{font-size:13.5px;min-height:44px;padding:0 16px}
-.search{font-size:17.5px;min-height:54px;padding:0 18px}
-.grid{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
-.tile{padding:22px}.tile h3{font-size:22px;padding-right:70px}.tile p{font-size:15.5px}.tile .flag{font-size:54px}
-.dhead .flag{font-size:68px}.note{font-size:17px;padding:16px 20px}
-.cols{gap:24px}.sec h4{font-size:15.5px}
-.row{padding:15px 18px}.row .yrs{font-size:15px}.row .nm{font-size:19px}.row .sub{font-size:14.5px}.pill{font-size:11.5px}
-.ybox{padding:24px}.ynum{font-size:64px}
-#ylist{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:10px}
-.yrow{margin:0;grid-template-columns:44px 1fr;padding:14px 18px}.yrow .f{font-size:32px}.yrow b{font-size:15px}.yrow div div{font-size:15.5px}
-.info{padding:20px}.info h4{font-size:15px}.info p,.info ul{font-size:17px}.endnote{font-size:14.5px}
-}
-</style>
+<section class="view" id="v-deutschland"><h1>Deutschland</h1><p class="lead">Bund, Minister, Bundesländer, DDR und die Zeit von 1871 bis 1945.</p><div class="chips" id="dchips"></div><div id="dinhalt"></div></section>
+
+<section class="view" id="v-diktatoren"><h1>Diktatoren</h1><p class="lead">40 Alleinherrscher des 20. und 21. Jahrhunderts. Aufgenommen ist, wer ohne freie Wahlen und ohne wirksame Kontrolle regierte.</p><div class="chips" id="xchips"></div><div class="big" id="xliste"></div><p class="endnote">Opferzahlen sind Schätzungen, Historiker nennen teils andere Werte. Bei manchen Personen ist die Bezeichnung „Diktator“ umstritten.</p></section>
+
+<section class="view" id="v-rekorde"><h1>Rekorde</h1><p class="lead">Aus allen Einträgen der App berechnet.</p><div class="cols" id="rek"></div></section>
+
+<section class="view" id="v-quiz"><h1>Quiz</h1><div id="qz"></div></section>
+
+<section class="view" id="v-info"><h1>Info</h1>
+<div class="box info"><h4 style="color:var(--blue)">Was ist drin?</h4><p id="itext"></p></div>
+<div class="box info"><h4 style="color:var(--gold)">So sind die Daten gemeint</h4><ul><li>Bei vielen Einträgen steht der genaue Tag des Amtsantritts. Wo er fehlt, sind nur Jahre angegeben.</li><li>Im Wechseljahr stehen in der Jahres-Ansicht mehrere Namen.</li><li>Sehr kurze Übergangsregierungen sind teils zusammengefasst oder weggelassen.</li><li>In Ländern, in denen das Staatsoberhaupt nur repräsentiert, steht oft nur der Regierungschef. Der aktuelle Präsident ist dann im Hinweis genannt.</li></ul></div>
+<div class="box info"><h4 style="color:var(--purple)">Quellen</h4><p>Tagesdaten bis 2021: Forschungsdatensatz REIGN (One Earth Future), einzelne Tage können dort abweichen. Wechsel im Jahr 2026: rulers.org und Nachrichten. Ältere Namen und Parteien sind redaktionell zusammengestellt und nicht einzeln belegt. Auf jeder Länderseite findest du einen Link zum Nachprüfen. Flaggen: flag-icons, Karte: Natural Earth, umstrittene Grenzen sind vereinfacht dargestellt.</p></div>
+<div class="box info"><h4 style="color:var(--green)">Stand</h4><p>23. Dezember 2026. Ämter wechseln laufend. Prüfe wichtige Angaben bitte in einer aktuellen Quelle.</p></div></section>
 <p class="endnote">Nachschlagewerk zu Lernzwecken. Angaben ohne Gewähr.</p>
 </div>
-
+<script src="daten.js"></script>
 <script>
-// Eintrag: [Name, von, bis (0 = im Amt), Zusatz]
-var L=[
-{id:"de",n:"Deutschland",f:"🇩🇪",r:"Europa",c:"gold",st:"Bundespräsident",rt:"Bundeskanzler",
- note:"Bundesrepublik ab 1949. Von 1945 bis 1949 regierten die vier Besatzungsmächte. Die DDR (1949–1990) folgt im Deutschland-Teil.",
- s:[["Theodor Heuss",1949,1959,"FDP"],["Heinrich Lübke",1959,1969,"CDU"],["Gustav Heinemann",1969,1974,"SPD"],["Walter Scheel",1974,1979,"FDP"],["Karl Carstens",1979,1984,"CDU"],["Richard von Weizsäcker",1984,1994,"CDU"],["Roman Herzog",1994,1999,"CDU"],["Johannes Rau",1999,2004,"SPD"],["Horst Köhler",2004,2010,"CDU"],["Christian Wulff",2010,2012,"CDU"],["Joachim Gauck",2012,2017,"parteilos"],["Frank-Walter Steinmeier",2017,0,"SPD"]],
- g:[["Konrad Adenauer",1949,1963,"CDU"],["Ludwig Erhard",1963,1966,"CDU"],["Kurt Georg Kiesinger",1966,1969,"CDU"],["Willy Brandt",1969,1974,"SPD"],["Helmut Schmidt",1974,1982,"SPD"],["Helmut Kohl",1982,1998,"CDU"],["Gerhard Schröder",1998,2005,"SPD"],["Angela Merkel",2005,2021,"CDU"],["Olaf Scholz",2021,2025,"SPD"],["Friedrich Merz",2025,0,"CDU"]]},
-{id:"at",n:"Österreich",f:"🇦🇹",r:"Europa",c:"red",st:"Bundespräsident",rt:"Bundeskanzler",
- note:"Kurze Übergangszeiten (z. B. Anfang 2025) sind nicht einzeln aufgeführt.",
- s:[["Karl Renner",1945,1950,"SPÖ"],["Theodor Körner",1951,1957,"SPÖ"],["Adolf Schärf",1957,1965,"SPÖ"],["Franz Jonas",1965,1974,"SPÖ"],["Rudolf Kirchschläger",1974,1986,"parteilos"],["Kurt Waldheim",1986,1992,"von der ÖVP aufgestellt"],["Thomas Klestil",1992,2004,"ÖVP"],["Heinz Fischer",2004,2016,"SPÖ"],["Alexander Van der Bellen",2017,0,"Grüne"]],
- g:[["Karl Renner",1945,1945,"SPÖ · provisorische Regierung"],["Leopold Figl",1945,1953,"ÖVP"],["Julius Raab",1953,1961,"ÖVP"],["Alfons Gorbach",1961,1964,"ÖVP"],["Josef Klaus",1964,1970,"ÖVP"],["Bruno Kreisky",1970,1983,"SPÖ"],["Fred Sinowatz",1983,1986,"SPÖ"],["Franz Vranitzky",1986,1997,"SPÖ"],["Viktor Klima",1997,2000,"SPÖ"],["Wolfgang Schüssel",2000,2007,"ÖVP"],["Alfred Gusenbauer",2007,2008,"SPÖ"],["Werner Faymann",2008,2016,"SPÖ"],["Christian Kern",2016,2017,"SPÖ"],["Sebastian Kurz",2017,2019,"ÖVP"],["Brigitte Bierlein",2019,2020,"parteilos"],["Sebastian Kurz",2020,2021,"ÖVP"],["Alexander Schallenberg",2021,2021,"ÖVP"],["Karl Nehammer",2021,2025,"ÖVP"],["Christian Stocker",2025,0,"ÖVP"]]},
-{id:"fr",n:"Frankreich",f:"🇫🇷",r:"Europa",c:"blue",st:"Staatspräsident",rt:"Premierminister",
- note:"In der Vierten Republik (1946–1958) wechselten die Regierungen sehr oft. Diese Zeit ist bei den Premierministern zusammengefasst und wird später einzeln ergänzt.",
- s:[["Charles de Gaulle",1944,1946,"Chef der Provisorischen Regierung"],["Vincent Auriol",1947,1954],["René Coty",1954,1959],["Charles de Gaulle",1959,1969],["Georges Pompidou",1969,1974],["Valéry Giscard d'Estaing",1974,1981],["François Mitterrand",1981,1995],["Jacques Chirac",1995,2007],["Nicolas Sarkozy",2007,2012],["François Hollande",2012,2017],["Emmanuel Macron",2017,0]],
- g:[["Vierte Republik: viele kurze Regierungen",1946,1958,"wird einzeln ergänzt"],["Michel Debré",1959,1962],["Georges Pompidou",1962,1968],["Maurice Couve de Murville",1968,1969],["Jacques Chaban-Delmas",1969,1972],["Pierre Messmer",1972,1974],["Jacques Chirac",1974,1976],["Raymond Barre",1976,1981],["Pierre Mauroy",1981,1984],["Laurent Fabius",1984,1986],["Jacques Chirac",1986,1988],["Michel Rocard",1988,1991],["Édith Cresson",1991,1992],["Pierre Bérégovoy",1992,1993],["Édouard Balladur",1993,1995],["Alain Juppé",1995,1997],["Lionel Jospin",1997,2002],["Jean-Pierre Raffarin",2002,2005],["Dominique de Villepin",2005,2007],["François Fillon",2007,2012],["Jean-Marc Ayrault",2012,2014],["Manuel Valls",2014,2016],["Bernard Cazeneuve",2016,2017],["Édouard Philippe",2017,2020],["Jean Castex",2020,2022],["Élisabeth Borne",2022,2024],["Gabriel Attal",2024,2024],["Michel Barnier",2024,2024],["François Bayrou",2024,2025],["Sébastien Lecornu",2025,0]]},
-{id:"gb",n:"Vereinigtes Königreich",f:"🇬🇧",r:"Europa",c:"purple",st:"Monarch",rt:"Premierminister",
- s:[["Georg VI.",1936,1952,"König"],["Elisabeth II.",1952,2022,"Königin"],["Charles III.",2022,0,"König"]],
- g:[["Winston Churchill",1940,1945,"Konservative"],["Clement Attlee",1945,1951,"Labour"],["Winston Churchill",1951,1955,"Konservative"],["Anthony Eden",1955,1957,"Konservative"],["Harold Macmillan",1957,1963,"Konservative"],["Alec Douglas-Home",1963,1964,"Konservative"],["Harold Wilson",1964,1970,"Labour"],["Edward Heath",1970,1974,"Konservative"],["Harold Wilson",1974,1976,"Labour"],["James Callaghan",1976,1979,"Labour"],["Margaret Thatcher",1979,1990,"Konservative"],["John Major",1990,1997,"Konservative"],["Tony Blair",1997,2007,"Labour"],["Gordon Brown",2007,2010,"Labour"],["David Cameron",2010,2016,"Konservative"],["Theresa May",2016,2019,"Konservative"],["Boris Johnson",2019,2022,"Konservative"],["Liz Truss",2022,2022,"Konservative"],["Rishi Sunak",2022,2024,"Konservative"],["Keir Starmer",2024,2026,"Labour"],["Andy Burnham",2026,0,"Labour"]]},
-{id:"it",n:"Italien",f:"🇮🇹",r:"Europa",c:"green",st:"Staatsoberhaupt",rt:"Ministerpräsident",
- note:"Bis 1946 Königreich, seitdem Republik.",
- s:[["Viktor Emanuel III.",1900,1946,"König"],["Umberto II.",1946,1946,"König"],["Enrico De Nicola",1946,1948,"Präsident"],["Luigi Einaudi",1948,1955,"Präsident"],["Giovanni Gronchi",1955,1962,"Präsident"],["Antonio Segni",1962,1964,"Präsident"],["Giuseppe Saragat",1964,1971,"Präsident"],["Giovanni Leone",1971,1978,"Präsident"],["Sandro Pertini",1978,1985,"Präsident"],["Francesco Cossiga",1985,1992,"Präsident"],["Oscar Luigi Scalfaro",1992,1999,"Präsident"],["Carlo Azeglio Ciampi",1999,2006,"Präsident"],["Giorgio Napolitano",2006,2015,"Präsident"],["Sergio Mattarella",2015,0,"Präsident"]],
- g:[["Ferruccio Parri",1945,1945],["Alcide De Gasperi",1945,1953],["Giuseppe Pella",1953,1954],["Amintore Fanfani",1954,1954],["Mario Scelba",1954,1955],["Antonio Segni",1955,1957],["Adone Zoli",1957,1958],["Amintore Fanfani",1958,1959],["Antonio Segni",1959,1960],["Fernando Tambroni",1960,1960],["Amintore Fanfani",1960,1963],["Giovanni Leone",1963,1963],["Aldo Moro",1963,1968],["Giovanni Leone",1968,1968],["Mariano Rumor",1968,1970],["Emilio Colombo",1970,1972],["Giulio Andreotti",1972,1973],["Mariano Rumor",1973,1974],["Aldo Moro",1974,1976],["Giulio Andreotti",1976,1979],["Francesco Cossiga",1979,1980],["Arnaldo Forlani",1980,1981],["Giovanni Spadolini",1981,1982],["Amintore Fanfani",1982,1983],["Bettino Craxi",1983,1987],["Amintore Fanfani",1987,1987],["Giovanni Goria",1987,1988],["Ciriaco De Mita",1988,1989],["Giulio Andreotti",1989,1992],["Giuliano Amato",1992,1993],["Carlo Azeglio Ciampi",1993,1994],["Silvio Berlusconi",1994,1995],["Lamberto Dini",1995,1996],["Romano Prodi",1996,1998],["Massimo D'Alema",1998,2000],["Giuliano Amato",2000,2001],["Silvio Berlusconi",2001,2006],["Romano Prodi",2006,2008],["Silvio Berlusconi",2008,2011],["Mario Monti",2011,2013],["Enrico Letta",2013,2014],["Matteo Renzi",2014,2016],["Paolo Gentiloni",2016,2018],["Giuseppe Conte",2018,2021],["Mario Draghi",2021,2022],["Giorgia Meloni",2022,0]]},
-{id:"es",n:"Spanien",f:"🇪🇸",r:"Europa",c:"orange",st:"Staatsoberhaupt",rt:"Ministerpräsident",
- note:"Bis 1975 Diktatur unter Franco, danach Übergang zur Demokratie.",
- s:[["Francisco Franco",1939,1975,"Diktator („Caudillo“)"],["Juan Carlos I.",1975,2014,"König"],["Felipe VI.",2014,0,"König"]],
- g:[["Francisco Franco",1939,1973,"führte die Regierung selbst"],["Luis Carrero Blanco",1973,1973],["Carlos Arias Navarro",1973,1976],["Adolfo Suárez",1976,1981],["Leopoldo Calvo-Sotelo",1981,1982],["Felipe González",1982,1996,"PSOE"],["José María Aznar",1996,2004,"PP"],["José Luis Rodríguez Zapatero",2004,2011,"PSOE"],["Mariano Rajoy",2011,2018,"PP"],["Pedro Sánchez",2018,0,"PSOE"]]},
-{id:"tr",n:"Türkei",f:"🇹🇷",r:"Europa",c:"red",st:"Staatspräsident",rt:"Ministerpräsident",
- note:"Das Amt des Ministerpräsidenten wurde 2018 abgeschafft. Seitdem führt der Präsident auch die Regierung.",
- s:[["İsmet İnönü",1938,1950,"CHP"],["Celâl Bayar",1950,1960,"DP"],["Cemal Gürsel",1960,1966,"nach dem Militärputsch 1960"],["Cevdet Sunay",1966,1973],["Fahri Korutürk",1973,1980],["Kenan Evren",1980,1989,"nach dem Militärputsch 1980"],["Turgut Özal",1989,1993],["Süleyman Demirel",1993,2000],["Ahmet Necdet Sezer",2000,2007],["Abdullah Gül",2007,2014],["Recep Tayyip Erdoğan",2014,0,"AKP"]],
- g:[["Şükrü Saracoğlu",1942,1946],["Recep Peker",1946,1947],["Hasan Saka",1947,1949],["Şemsettin Günaltay",1949,1950],["Adnan Menderes",1950,1960],["Cemal Gürsel",1960,1961],["İsmet İnönü",1961,1965],["Suat Hayri Ürgüplü",1965,1965],["Süleyman Demirel",1965,1971],["Nihat Erim",1971,1972],["Ferit Melen",1972,1973],["Naim Talu",1973,1974],["Bülent Ecevit",1974,1974],["Sadi Irmak",1974,1975],["Süleyman Demirel",1975,1977],["Bülent Ecevit",1977,1977],["Süleyman Demirel",1977,1978],["Bülent Ecevit",1978,1979],["Süleyman Demirel",1979,1980],["Bülend Ulusu",1980,1983],["Turgut Özal",1983,1989],["Yıldırım Akbulut",1989,1991],["Mesut Yılmaz",1991,1991],["Süleyman Demirel",1991,1993],["Tansu Çiller",1993,1996],["Mesut Yılmaz",1996,1996],["Necmettin Erbakan",1996,1997],["Mesut Yılmaz",1997,1999],["Bülent Ecevit",1999,2002],["Abdullah Gül",2002,2003],["Recep Tayyip Erdoğan",2003,2014],["Ahmet Davutoğlu",2014,2016],["Binali Yıldırım",2016,2018,"letzter Ministerpräsident"]]},
-{id:"ru",n:"Russland / Sowjetunion",f:"🇷🇺",r:"Europa",c:"blue",st:"Machthaber / Präsident",rt:"Regierungschef",
- note:"Bis 1991 Sowjetunion: Dort hatte der Parteichef die Macht, deshalb steht er hier als Machthaber. Ab 1991 Russland.",
- s:[["Josef Stalin",1924,1953,"Parteichef der Sowjetunion"],["Nikita Chruschtschow",1953,1964,"Parteichef"],["Leonid Breschnew",1964,1982,"Parteichef"],["Juri Andropow",1982,1984,"Parteichef"],["Konstantin Tschernenko",1984,1985,"Parteichef"],["Michail Gorbatschow",1985,1991,"Parteichef, ab 1990 Präsident"],["Boris Jelzin",1991,1999,"Präsident Russlands"],["Wladimir Putin",2000,2008,"Präsident"],["Dmitri Medwedew",2008,2012,"Präsident"],["Wladimir Putin",2012,0,"Präsident"]],
- g:[["Josef Stalin",1941,1953,"Sowjetunion"],["Georgi Malenkow",1953,1955,"Sowjetunion"],["Nikolai Bulganin",1955,1958,"Sowjetunion"],["Nikita Chruschtschow",1958,1964,"Sowjetunion"],["Alexei Kossygin",1964,1980,"Sowjetunion"],["Nikolai Tichonow",1980,1985,"Sowjetunion"],["Nikolai Ryschkow",1985,1991,"Sowjetunion"],["Walentin Pawlow",1991,1991,"Sowjetunion"],["Jegor Gaidar",1992,1992,"geschäftsführend"],["Wiktor Tschernomyrdin",1992,1998],["Sergei Kirijenko",1998,1998],["Jewgeni Primakow",1998,1999],["Sergei Stepaschin",1999,1999],["Wladimir Putin",1999,2000],["Michail Kassjanow",2000,2004],["Michail Fradkow",2004,2007],["Wiktor Subkow",2007,2008],["Wladimir Putin",2008,2012],["Dmitri Medwedew",2012,2020],["Michail Mischustin",2020,0]]},
-{id:"us",n:"USA",f:"🇺🇸",r:"Amerika",c:"blue",st:"Präsident",
- note:"Der Präsident ist zugleich Staatsoberhaupt und Regierungschef.",
- s:[["Franklin D. Roosevelt",1933,1945,"Demokrat"],["Harry S. Truman",1945,1953,"Demokrat"],["Dwight D. Eisenhower",1953,1961,"Republikaner"],["John F. Kennedy",1961,1963,"Demokrat"],["Lyndon B. Johnson",1963,1969,"Demokrat"],["Richard Nixon",1969,1974,"Republikaner"],["Gerald Ford",1974,1977,"Republikaner"],["Jimmy Carter",1977,1981,"Demokrat"],["Ronald Reagan",1981,1989,"Republikaner"],["George H. W. Bush",1989,1993,"Republikaner"],["Bill Clinton",1993,2001,"Demokrat"],["George W. Bush",2001,2009,"Republikaner"],["Barack Obama",2009,2017,"Demokrat"],["Donald Trump",2017,2021,"Republikaner"],["Joe Biden",2021,2025,"Demokrat"],["Donald Trump",2025,0,"Republikaner"]]},
-{id:"ca",n:"Kanada",f:"🇨🇦",r:"Amerika",c:"red",st:"Monarch",rt:"Premierminister",
- note:"Staatsoberhaupt ist der britische Monarch, vertreten durch einen Generalgouverneur.",
- s:[["Georg VI.",1936,1952,"König"],["Elisabeth II.",1952,2022,"Königin"],["Charles III.",2022,0,"König"]],
- g:[["William Lyon Mackenzie King",1935,1948,"Liberale"],["Louis St. Laurent",1948,1957,"Liberale"],["John Diefenbaker",1957,1963,"Konservative"],["Lester B. Pearson",1963,1968,"Liberale"],["Pierre Trudeau",1968,1979,"Liberale"],["Joe Clark",1979,1980,"Konservative"],["Pierre Trudeau",1980,1984,"Liberale"],["John Turner",1984,1984,"Liberale"],["Brian Mulroney",1984,1993,"Konservative"],["Kim Campbell",1993,1993,"Konservative"],["Jean Chrétien",1993,2003,"Liberale"],["Paul Martin",2003,2006,"Liberale"],["Stephen Harper",2006,2015,"Konservative"],["Justin Trudeau",2015,2025,"Liberale"],["Mark Carney",2025,0,"Liberale"]]},
-{id:"mx",n:"Mexiko",f:"🇲🇽",r:"Amerika",c:"green",st:"Präsident",
- note:"Der Präsident ist zugleich Regierungschef. Die Amtszeit dauert sechs Jahre, eine Wiederwahl gibt es nicht.",
- s:[["Manuel Ávila Camacho",1940,1946],["Miguel Alemán Valdés",1946,1952,"PRI"],["Adolfo Ruiz Cortines",1952,1958,"PRI"],["Adolfo López Mateos",1958,1964,"PRI"],["Gustavo Díaz Ordaz",1964,1970,"PRI"],["Luis Echeverría",1970,1976,"PRI"],["José López Portillo",1976,1982,"PRI"],["Miguel de la Madrid",1982,1988,"PRI"],["Carlos Salinas de Gortari",1988,1994,"PRI"],["Ernesto Zedillo",1994,2000,"PRI"],["Vicente Fox",2000,2006,"PAN"],["Felipe Calderón",2006,2012,"PAN"],["Enrique Peña Nieto",2012,2018,"PRI"],["Andrés Manuel López Obrador",2018,2024,"Morena"],["Claudia Sheinbaum",2024,0,"Morena"]]},
-{id:"br",n:"Brasilien",f:"🇧🇷",r:"Amerika",c:"green",st:"Präsident",
- note:"Der Präsident ist zugleich Regierungschef. Von 1964 bis 1985 Militärregierung. Sehr kurze Übergangspräsidenten (1955/56, 1961, 1969) fehlen noch.",
- s:[["Getúlio Vargas",1930,1945],["José Linhares",1945,1946,"Übergang"],["Eurico Gaspar Dutra",1946,1951],["Getúlio Vargas",1951,1954],["João Café Filho",1954,1955],["Juscelino Kubitschek",1956,1961],["Jânio Quadros",1961,1961],["João Goulart",1961,1964],["Humberto Castelo Branco",1964,1967,"Militärregierung"],["Artur da Costa e Silva",1967,1969,"Militärregierung"],["Emílio Garrastazu Médici",1969,1974,"Militärregierung"],["Ernesto Geisel",1974,1979,"Militärregierung"],["João Figueiredo",1979,1985,"Militärregierung"],["José Sarney",1985,1990],["Fernando Collor de Mello",1990,1992],["Itamar Franco",1992,1994],["Fernando Henrique Cardoso",1995,2002],["Luiz Inácio Lula da Silva",2003,2010],["Dilma Rousseff",2011,2016],["Michel Temer",2016,2018],["Jair Bolsonaro",2019,2022],["Luiz Inácio Lula da Silva",2023,0]]},
-{id:"cn",n:"China",f:"🇨🇳",r:"Asien",c:"red",st:"Machthaber",rt:"Ministerpräsident",
- note:"Volksrepublik ab 1949. Davor regierte Chiang Kai-shek die Republik China. Die Macht liegt beim Parteichef, deshalb steht er hier als Machthaber.",
- s:[["Chiang Kai-shek",1928,1949,"Republik China"],["Mao Zedong",1949,1976,"Parteivorsitzender"],["Hua Guofeng",1976,1978,"Parteivorsitzender"],["Deng Xiaoping",1978,1989,"tatsächlicher Machthaber"],["Jiang Zemin",1989,2002,"Parteichef"],["Hu Jintao",2002,2012,"Parteichef"],["Xi Jinping",2012,0,"Parteichef, seit 2013 auch Präsident"]],
- g:[["Zhou Enlai",1949,1976],["Hua Guofeng",1976,1980],["Zhao Ziyang",1980,1987],["Li Peng",1987,1998],["Zhu Rongji",1998,2003],["Wen Jiabao",2003,2013],["Li Keqiang",2013,2023],["Li Qiang",2023,0]]},
-{id:"jp",n:"Japan",f:"🇯🇵",r:"Asien",c:"purple",st:"Kaiser",rt:"Premierminister",
- s:[["Hirohito (Shōwa)",1926,1989,"Kaiser"],["Akihito",1989,2019,"Kaiser"],["Naruhito",2019,0,"Kaiser"]],
- g:[["Suzuki Kantarō",1945,1945],["Higashikuni Naruhiko",1945,1945],["Shidehara Kijūrō",1945,1946],["Yoshida Shigeru",1946,1947],["Katayama Tetsu",1947,1948],["Ashida Hitoshi",1948,1948],["Yoshida Shigeru",1948,1954],["Hatoyama Ichirō",1954,1956],["Ishibashi Tanzan",1956,1957],["Kishi Nobusuke",1957,1960],["Ikeda Hayato",1960,1964],["Satō Eisaku",1964,1972],["Tanaka Kakuei",1972,1974],["Miki Takeo",1974,1976],["Fukuda Takeo",1976,1978],["Ōhira Masayoshi",1978,1980],["Suzuki Zenkō",1980,1982],["Nakasone Yasuhiro",1982,1987],["Takeshita Noboru",1987,1989],["Uno Sōsuke",1989,1989],["Kaifu Toshiki",1989,1991],["Miyazawa Kiichi",1991,1993],["Hosokawa Morihiro",1993,1994],["Hata Tsutomu",1994,1994],["Murayama Tomiichi",1994,1996],["Hashimoto Ryūtarō",1996,1998],["Obuchi Keizō",1998,2000],["Mori Yoshirō",2000,2001],["Koizumi Jun’ichirō",2001,2006],["Abe Shinzō",2006,2007],["Fukuda Yasuo",2007,2008],["Asō Tarō",2008,2009],["Hatoyama Yukio",2009,2010],["Kan Naoto",2010,2011],["Noda Yoshihiko",2011,2012],["Abe Shinzō",2012,2020],["Suga Yoshihide",2020,2021],["Kishida Fumio",2021,2024],["Ishiba Shigeru",2024,2025],["Takaichi Sanae",2025,0]]},
-{id:"in",n:"Indien",f:"🇮🇳",r:"Asien",c:"orange",st:"Staatsoberhaupt",rt:"Premierminister",
- note:"Unabhängig seit 1947, Republik seit 1950. Geschäftsführende Präsidenten und Premierminister sind nicht aufgeführt.",
- s:[["Louis Mountbatten",1947,1948,"Generalgouverneur"],["C. Rajagopalachari",1948,1950,"Generalgouverneur"],["Rajendra Prasad",1950,1962,"Präsident"],["Sarvepalli Radhakrishnan",1962,1967,"Präsident"],["Zakir Husain",1967,1969,"Präsident"],["V. V. Giri",1969,1974,"Präsident"],["Fakhruddin Ali Ahmed",1974,1977,"Präsident"],["Neelam Sanjiva Reddy",1977,1982,"Präsident"],["Zail Singh",1982,1987,"Präsident"],["R. Venkataraman",1987,1992,"Präsident"],["Shankar Dayal Sharma",1992,1997,"Präsident"],["K. R. Narayanan",1997,2002,"Präsident"],["A. P. J. Abdul Kalam",2002,2007,"Präsident"],["Pratibha Patil",2007,2012,"Präsidentin"],["Pranab Mukherjee",2012,2017,"Präsident"],["Ram Nath Kovind",2017,2022,"Präsident"],["Droupadi Murmu",2022,0,"Präsidentin"]],
- g:[["Jawaharlal Nehru",1947,1964,"Kongresspartei"],["Lal Bahadur Shastri",1964,1966,"Kongresspartei"],["Indira Gandhi",1966,1977,"Kongresspartei"],["Morarji Desai",1977,1979,"Janata"],["Charan Singh",1979,1980],["Indira Gandhi",1980,1984,"Kongresspartei"],["Rajiv Gandhi",1984,1989,"Kongresspartei"],["V. P. Singh",1989,1990],["Chandra Shekhar",1990,1991],["P. V. Narasimha Rao",1991,1996,"Kongresspartei"],["Atal Bihari Vajpayee",1996,1996,"BJP"],["H. D. Deve Gowda",1996,1997],["I. K. Gujral",1997,1998],["Atal Bihari Vajpayee",1998,2004,"BJP"],["Manmohan Singh",2004,2014,"Kongresspartei"],["Narendra Modi",2014,0,"BJP"]]},
-{id:"il",n:"Israel",f:"🇮🇱",r:"Asien",c:"blue",st:"Staatspräsident",rt:"Ministerpräsident",
- note:"Staatsgründung 1948. Geschäftsführende Amtsinhaber sind nicht einzeln aufgeführt.",
- s:[["Chaim Weizmann",1949,1952],["Jizchak Ben-Zvi",1952,1963],["Salman Schasar",1963,1973],["Ephraim Katzir",1973,1978],["Jitzchak Navon",1978,1983],["Chaim Herzog",1983,1993],["Ezer Weizman",1993,2000],["Mosche Katzav",2000,2007],["Schimon Peres",2007,2014],["Reuven Rivlin",2014,2021],["Jitzchak Herzog",2021,0]],
- g:[["David Ben-Gurion",1948,1954],["Mosche Scharet",1954,1955],["David Ben-Gurion",1955,1963],["Levi Eschkol",1963,1969],["Golda Meir",1969,1974],["Jitzchak Rabin",1974,1977],["Menachem Begin",1977,1983],["Jitzchak Schamir",1983,1984],["Schimon Peres",1984,1986],["Jitzchak Schamir",1986,1992],["Jitzchak Rabin",1992,1995],["Schimon Peres",1995,1996],["Benjamin Netanjahu",1996,1999],["Ehud Barak",1999,2001],["Ariel Scharon",2001,2006],["Ehud Olmert",2006,2009],["Benjamin Netanjahu",2009,2021],["Naftali Bennett",2021,2022],["Jair Lapid",2022,2022],["Benjamin Netanjahu",2022,2026,"Likud"],["Gadi Eisenkot",2026,0,"Jaschar · seit 10.12.2026, Minderheitsregierung"]]},
-{id:"sa",n:"Saudi-Arabien",f:"🇸🇦",r:"Asien",c:"green",st:"König",rt:"Ministerpräsident",
- note:"Der König führte die Regierung fast immer selbst. Seit 2022 ist Kronprinz Mohammed bin Salman Ministerpräsident.",
- s:[["Abd al-Aziz Ibn Saud",1932,1953,"Staatsgründer"],["Saud",1953,1964],["Faisal",1964,1975],["Chalid",1975,1982],["Fahd",1982,2005],["Abdullah",2005,2015],["Salman",2015,0]],
- g:[["Mohammed bin Salman",2022,0,"Kronprinz"]]},
-{id:"eg",n:"Ägypten",f:"🇪🇬",r:"Afrika",c:"gold",st:"Staatsoberhaupt",rt:"Ministerpräsident",
- note:"Bis 1953 Königreich, danach Republik. Die Ministerpräsidenten vor 2018 werden später ergänzt.",
- s:[["Faruk",1936,1952,"König"],["Fuad II.",1952,1953,"König (als Kleinkind)"],["Muhammad Nagib",1953,1954,"Präsident"],["Gamal Abdel Nasser",1954,1970,"Präsident"],["Anwar as-Sadat",1970,1981,"Präsident"],["Husni Mubarak",1981,2011,"Präsident"],["Oberster Militärrat (Mohammed Tantawi)",2011,2012,"Übergang"],["Mohammed Mursi",2012,2013,"Präsident"],["Adli Mansur",2013,2014,"Übergangspräsident"],["Abd al-Fattah as-Sisi",2014,0,"Präsident"]],
- g:[["Mustafa Madbuli",2018,0]]},
-{id:"za",n:"Südafrika",f:"🇿🇦",r:"Afrika",c:"green",st:"Regierungschef / Präsident",
- note:"Aufgeführt ist, wer das Land tatsächlich regierte: bis 1984 der Premierminister, danach der Präsident. Von 1948 bis 1994 galt die Apartheid.",
- s:[["Jan Smuts",1939,1948,"Premierminister"],["Daniel François Malan",1948,1954,"Premierminister"],["Johannes Strijdom",1954,1958,"Premierminister"],["Hendrik Verwoerd",1958,1966,"Premierminister"],["Balthazar Johannes Vorster",1966,1978,"Premierminister"],["Pieter Willem Botha",1978,1989,"Premierminister, ab 1984 Staatspräsident"],["Frederik Willem de Klerk",1989,1994,"Staatspräsident"],["Nelson Mandela",1994,1999,"ANC"],["Thabo Mbeki",1999,2008,"ANC"],["Kgalema Motlanthe",2008,2009,"ANC"],["Jacob Zuma",2009,2018,"ANC"],["Cyril Ramaphosa",2018,0,"ANC"]]},
-{id:"au",n:"Australien",f:"🇦🇺",r:"Ozeanien",c:"blue",st:"Monarch",rt:"Premierminister",
- note:"Staatsoberhaupt ist der britische Monarch, vertreten durch einen Generalgouverneur. Zwei Premierminister, die nur wenige Tage oder Wochen im Amt waren (1945, 1967/68), fehlen noch.",
- s:[["Georg VI.",1936,1952,"König"],["Elisabeth II.",1952,2022,"Königin"],["Charles III.",2022,0,"König"]],
- g:[["John Curtin",1941,1945,"Labor"],["Ben Chifley",1945,1949,"Labor"],["Robert Menzies",1949,1966,"Liberale"],["Harold Holt",1966,1967,"Liberale"],["John Gorton",1968,1971,"Liberale"],["William McMahon",1971,1972,"Liberale"],["Gough Whitlam",1972,1975,"Labor"],["Malcolm Fraser",1975,1983,"Liberale"],["Bob Hawke",1983,1991,"Labor"],["Paul Keating",1991,1996,"Labor"],["John Howard",1996,2007,"Liberale"],["Kevin Rudd",2007,2010,"Labor"],["Julia Gillard",2010,2013,"Labor"],["Kevin Rudd",2013,2013,"Labor"],["Tony Abbott",2013,2015,"Liberale"],["Malcolm Turnbull",2015,2018,"Liberale"],["Scott Morrison",2018,2022,"Liberale"],["Anthony Albanese",2022,0,"Labor"]]},
-{id:"ch",n:"Schweiz",f:"🇨🇭",r:"Europa",c:"red",st:"Bundespräsident",y1:1,
- note:"Die Schweiz hat kein einzelnes Staatsoberhaupt: Der Bundesrat mit sieben Mitgliedern regiert gemeinsam. Der Bundespräsident wechselt jedes Jahr und leitet nur die Sitzungen.",
- s:[["Eduard von Steiger",1945,1945],["Karl Kobelt",1946,1946],["Philipp Etter",1947,1947],["Enrico Celio",1948,1948],["Ernst Nobs",1949,1949],["Max Petitpierre",1950,1950],["Eduard von Steiger",1951,1951],["Karl Kobelt",1952,1952],["Philipp Etter",1953,1953],["Rodolphe Rubattel",1954,1954],["Max Petitpierre",1955,1955],["Markus Feldmann",1956,1956],["Hans Streuli",1957,1957],["Thomas Holenstein",1958,1958],["Paul Chaudet",1959,1959],["Max Petitpierre",1960,1960],["Friedrich Traugott Wahlen",1961,1961],["Paul Chaudet",1962,1962],["Willy Spühler",1963,1963],["Ludwig von Moos",1964,1964],["Hans-Peter Tschudi",1965,1965],["Hans Schaffner",1966,1966],["Roger Bonvin",1967,1967],["Willy Spühler",1968,1968],["Ludwig von Moos",1969,1969],["Hans-Peter Tschudi",1970,1970],["Rudolf Gnägi",1971,1971],["Nello Celio",1972,1972],["Roger Bonvin",1973,1973],["Ernst Brugger",1974,1974],["Pierre Graber",1975,1975],["Rudolf Gnägi",1976,1976],["Kurt Furgler",1977,1977],["Willi Ritschard",1978,1978],["Hans Hürlimann",1979,1979],["Georges-André Chevallaz",1980,1980],["Kurt Furgler",1981,1981],["Fritz Honegger",1982,1982],["Pierre Aubert",1983,1983],["Leon Schlumpf",1984,1984],["Kurt Furgler",1985,1985],["Alphons Egli",1986,1986],["Pierre Aubert",1987,1987],["Otto Stich",1988,1988],["Jean-Pascal Delamuraz",1989,1989],["Arnold Koller",1990,1990],["Flavio Cotti",1991,1991],["René Felber",1992,1992],["Adolf Ogi",1993,1993],["Otto Stich",1994,1994],["Kaspar Villiger",1995,1995],["Jean-Pascal Delamuraz",1996,1996],["Arnold Koller",1997,1997],["Flavio Cotti",1998,1998],["Ruth Dreifuss",1999,1999],["Adolf Ogi",2000,2000],["Moritz Leuenberger",2001,2001],["Kaspar Villiger",2002,2002],["Pascal Couchepin",2003,2003],["Joseph Deiss",2004,2004],["Samuel Schmid",2005,2005],["Moritz Leuenberger",2006,2006],["Micheline Calmy-Rey",2007,2007],["Pascal Couchepin",2008,2008],["Hans-Rudolf Merz",2009,2009],["Doris Leuthard",2010,2010],["Micheline Calmy-Rey",2011,2011],["Eveline Widmer-Schlumpf",2012,2012],["Ueli Maurer",2013,2013],["Didier Burkhalter",2014,2014],["Simonetta Sommaruga",2015,2015],["Johann Schneider-Ammann",2016,2016],["Doris Leuthard",2017,2017],["Alain Berset",2018,2018],["Ueli Maurer",2019,2019],["Simonetta Sommaruga",2020,2020],["Guy Parmelin",2021,2021],["Ignazio Cassis",2022,2022],["Alain Berset",2023,2023],["Viola Amherd",2024,2024],["Karin Keller-Sutter",2025,2025],["Guy Parmelin",2026,0]]},
-{id:"nl",n:"Niederlande",f:"🇳🇱",r:"Europa",c:"orange",st:"Monarch",rt:"Ministerpräsident",
- s:[["Wilhelmina",1890,1948,"Königin"],["Juliana",1948,1980,"Königin"],["Beatrix",1980,2013,"Königin"],["Willem-Alexander",2013,0,"König"]],
- g:[["Willem Schermerhorn",1945,1946],["Louis Beel",1946,1948],["Willem Drees",1948,1958],["Louis Beel",1958,1959],["Jan de Quay",1959,1963],["Victor Marijnen",1963,1965],["Jo Cals",1965,1966],["Jelle Zijlstra",1966,1967],["Piet de Jong",1967,1971],["Barend Biesheuvel",1971,1973],["Joop den Uyl",1973,1977],["Dries van Agt",1977,1982],["Ruud Lubbers",1982,1994],["Wim Kok",1994,2002],["Jan Peter Balkenende",2002,2010],["Mark Rutte",2010,2024],["Dick Schoof",2024,2026,"parteilos"],["Rob Jetten",2026,0,"D66"]]},
-{id:"be",n:"Belgien",f:"🇧🇪",r:"Europa",c:"gold",st:"König",rt:"Premierminister",
- s:[["Leopold III.",1934,1951,"1944–1950 vertrat ihn Prinzregent Karl"],["Baudouin",1951,1993],["Albert II.",1993,2013],["Philippe",2013,0]],
- g:[["Achille Van Acker",1945,1946],["Paul-Henri Spaak",1946,1946],["Achille Van Acker",1946,1946],["Camille Huysmans",1946,1947],["Paul-Henri Spaak",1947,1949],["Gaston Eyskens",1949,1950],["Jean Duvieusart",1950,1950],["Joseph Pholien",1950,1952],["Jean Van Houtte",1952,1954],["Achille Van Acker",1954,1958],["Gaston Eyskens",1958,1961],["Théo Lefèvre",1961,1965],["Pierre Harmel",1965,1966],["Paul Vanden Boeynants",1966,1968],["Gaston Eyskens",1968,1973],["Edmond Leburton",1973,1974],["Leo Tindemans",1974,1978],["Paul Vanden Boeynants",1978,1979],["Wilfried Martens",1979,1981],["Mark Eyskens",1981,1981],["Wilfried Martens",1981,1992],["Jean-Luc Dehaene",1992,1999],["Guy Verhofstadt",1999,2008],["Yves Leterme",2008,2008],["Herman Van Rompuy",2008,2009],["Yves Leterme",2009,2011],["Elio Di Rupo",2011,2014],["Charles Michel",2014,2019],["Sophie Wilmès",2019,2020],["Alexander De Croo",2020,2025],["Bart De Wever",2025,0]]},
-{id:"pl",n:"Polen",f:"🇵🇱",r:"Europa",c:"red",st:"Machthaber / Präsident",rt:"Ministerpräsident",
- note:"Bis 1989 Volksrepublik: Dort hatte der Parteichef die Macht, deshalb steht er hier als Machthaber. Seit 1989 Demokratie.",
- s:[["Bolesław Bierut",1944,1956,"Staatschef und Parteichef"],["Edward Ochab",1956,1956,"Parteichef"],["Władysław Gomułka",1956,1970,"Parteichef"],["Edward Gierek",1970,1980,"Parteichef"],["Stanisław Kania",1980,1981,"Parteichef"],["Wojciech Jaruzelski",1981,1990,"Parteichef, 1989–1990 Präsident"],["Lech Wałęsa",1990,1995,"Präsident"],["Aleksander Kwaśniewski",1995,2005,"Präsident"],["Lech Kaczyński",2005,2010,"Präsident"],["Bronisław Komorowski",2010,2015,"Präsident"],["Andrzej Duda",2015,2025,"Präsident"],["Karol Nawrocki",2025,0,"Präsident"]],
- g:[["Edward Osóbka-Morawski",1944,1947],["Józef Cyrankiewicz",1947,1952],["Bolesław Bierut",1952,1954],["Józef Cyrankiewicz",1954,1970],["Piotr Jaroszewicz",1970,1980],["Edward Babiuch",1980,1980],["Józef Pińkowski",1980,1981],["Wojciech Jaruzelski",1981,1985],["Zbigniew Messner",1985,1988],["Mieczysław Rakowski",1988,1989],["Tadeusz Mazowiecki",1989,1991,"erster nichtkommunistischer Regierungschef"],["Jan Krzysztof Bielecki",1991,1991],["Jan Olszewski",1991,1992],["Hanna Suchocka",1992,1993],["Waldemar Pawlak",1993,1995],["Józef Oleksy",1995,1996],["Włodzimierz Cimoszewicz",1996,1997],["Jerzy Buzek",1997,2001],["Leszek Miller",2001,2004],["Marek Belka",2004,2005],["Kazimierz Marcinkiewicz",2005,2006],["Jarosław Kaczyński",2006,2007],["Donald Tusk",2007,2014],["Ewa Kopacz",2014,2015],["Beata Szydło",2015,2017],["Mateusz Morawiecki",2017,2023],["Donald Tusk",2023,0]]},
-{id:"pt",n:"Portugal",f:"🇵🇹",r:"Europa",c:"green",st:"Staatspräsident",rt:"Ministerpräsident",
- note:"Bis zur Nelkenrevolution 1974 Diktatur („Estado Novo“): Die Macht lag beim Ministerpräsidenten Salazar, nicht beim Präsidenten.",
- s:[["Óscar Carmona",1926,1951],["Francisco Craveiro Lopes",1951,1958],["Américo Tomás",1958,1974],["António de Spínola",1974,1974],["Francisco da Costa Gomes",1974,1976],["António Ramalho Eanes",1976,1986],["Mário Soares",1986,1996],["Jorge Sampaio",1996,2006],["Aníbal Cavaco Silva",2006,2016],["Marcelo Rebelo de Sousa",2016,2026],["António José Seguro",2026,0]],
- g:[["António de Oliveira Salazar",1932,1968,"Diktator"],["Marcelo Caetano",1968,1974,"Diktatur"],["Adelino da Palma Carlos",1974,1974],["Vasco Gonçalves",1974,1975],["José Pinheiro de Azevedo",1975,1976],["Mário Soares",1976,1978],["Alfredo Nobre da Costa",1978,1978],["Carlos Mota Pinto",1978,1979],["Maria de Lourdes Pintasilgo",1979,1980],["Francisco Sá Carneiro",1980,1980],["Francisco Pinto Balsemão",1981,1983],["Mário Soares",1983,1985],["Aníbal Cavaco Silva",1985,1995],["António Guterres",1995,2002],["José Manuel Durão Barroso",2002,2004],["Pedro Santana Lopes",2004,2005],["José Sócrates",2005,2011],["Pedro Passos Coelho",2011,2015],["António Costa",2015,2024],["Luís Montenegro",2024,0]]},
-{id:"se",n:"Schweden",f:"🇸🇪",r:"Europa",c:"blue",st:"König",rt:"Ministerpräsident",
- s:[["Gustav V.",1907,1950],["Gustav VI. Adolf",1950,1973],["Carl XVI. Gustaf",1973,0]],
- g:[["Per Albin Hansson",1932,1946,"Sozialdemokraten"],["Tage Erlander",1946,1969,"Sozialdemokraten"],["Olof Palme",1969,1976,"Sozialdemokraten"],["Thorbjörn Fälldin",1976,1978,"Zentrum"],["Ola Ullsten",1978,1979,"Liberale"],["Thorbjörn Fälldin",1979,1982,"Zentrum"],["Olof Palme",1982,1986,"Sozialdemokraten"],["Ingvar Carlsson",1986,1991,"Sozialdemokraten"],["Carl Bildt",1991,1994,"Moderate"],["Ingvar Carlsson",1994,1996,"Sozialdemokraten"],["Göran Persson",1996,2006,"Sozialdemokraten"],["Fredrik Reinfeldt",2006,2014,"Moderate"],["Stefan Löfven",2014,2021,"Sozialdemokraten"],["Magdalena Andersson",2021,2022,"Sozialdemokraten"],["Ulf Kristersson",2022,0,"Moderate · Ende 2026 nur noch geschäftsführend"]]},
-{id:"no",n:"Norwegen",f:"🇳🇴",r:"Europa",c:"red",st:"König",rt:"Ministerpräsident",
- s:[["Haakon VII.",1905,1957],["Olav V.",1957,1991],["Harald V.",1991,2026],["Haakon VIII.",2026,0]],
- g:[["Einar Gerhardsen",1945,1951,"Arbeiterpartei"],["Oscar Torp",1951,1955,"Arbeiterpartei"],["Einar Gerhardsen",1955,1963,"Arbeiterpartei"],["John Lyng",1963,1963,"Konservative"],["Einar Gerhardsen",1963,1965,"Arbeiterpartei"],["Per Borten",1965,1971,"Zentrum"],["Trygve Bratteli",1971,1972,"Arbeiterpartei"],["Lars Korvald",1972,1973,"Christdemokraten"],["Trygve Bratteli",1973,1976,"Arbeiterpartei"],["Odvar Nordli",1976,1981,"Arbeiterpartei"],["Gro Harlem Brundtland",1981,1981,"Arbeiterpartei"],["Kåre Willoch",1981,1986,"Konservative"],["Gro Harlem Brundtland",1986,1989,"Arbeiterpartei"],["Jan P. Syse",1989,1990,"Konservative"],["Gro Harlem Brundtland",1990,1996,"Arbeiterpartei"],["Thorbjørn Jagland",1996,1997,"Arbeiterpartei"],["Kjell Magne Bondevik",1997,2000,"Christdemokraten"],["Jens Stoltenberg",2000,2001,"Arbeiterpartei"],["Kjell Magne Bondevik",2001,2005,"Christdemokraten"],["Jens Stoltenberg",2005,2013,"Arbeiterpartei"],["Erna Solberg",2013,2021,"Konservative"],["Jonas Gahr Støre",2021,0,"Arbeiterpartei"]]},
-{id:"dk",n:"Dänemark",f:"🇩🇰",r:"Europa",c:"red",st:"Monarch",rt:"Ministerpräsident",
- s:[["Christian X.",1912,1947,"König"],["Frederik IX.",1947,1972,"König"],["Margrethe II.",1972,2024,"Königin"],["Frederik X.",2024,0,"König"]],
- g:[["Vilhelm Buhl",1945,1945],["Knud Kristensen",1945,1947],["Hans Hedtoft",1947,1950],["Erik Eriksen",1950,1953],["Hans Hedtoft",1953,1955],["H. C. Hansen",1955,1960],["Viggo Kampmann",1960,1962],["Jens Otto Krag",1962,1968],["Hilmar Baunsgaard",1968,1971],["Jens Otto Krag",1971,1972],["Anker Jørgensen",1972,1973],["Poul Hartling",1973,1975],["Anker Jørgensen",1975,1982],["Poul Schlüter",1982,1993],["Poul Nyrup Rasmussen",1993,2001],["Anders Fogh Rasmussen",2001,2009],["Lars Løkke Rasmussen",2009,2011],["Helle Thorning-Schmidt",2011,2015],["Lars Løkke Rasmussen",2015,2019],["Mette Frederiksen",2019,0]]},
-{id:"ie",n:"Irland",f:"🇮🇪",r:"Europa",c:"green",st:"Präsident",rt:"Taoiseach (Regierungschef)",
- note:"Republik seit 1949.",
- s:[["Douglas Hyde",1938,1945],["Seán T. O'Kelly",1945,1959],["Éamon de Valera",1959,1973],["Erskine Childers",1973,1974],["Cearbhall Ó Dálaigh",1974,1976],["Patrick Hillery",1976,1990],["Mary Robinson",1990,1997],["Mary McAleese",1997,2011],["Michael D. Higgins",2011,2025],["Catherine Connolly",2025,0]],
- g:[["Éamon de Valera",1937,1948,"Fianna Fáil"],["John A. Costello",1948,1951,"Fine Gael"],["Éamon de Valera",1951,1954,"Fianna Fáil"],["John A. Costello",1954,1957,"Fine Gael"],["Éamon de Valera",1957,1959,"Fianna Fáil"],["Seán Lemass",1959,1966,"Fianna Fáil"],["Jack Lynch",1966,1973,"Fianna Fáil"],["Liam Cosgrave",1973,1977,"Fine Gael"],["Jack Lynch",1977,1979,"Fianna Fáil"],["Charles Haughey",1979,1981,"Fianna Fáil"],["Garret FitzGerald",1981,1982,"Fine Gael"],["Charles Haughey",1982,1982,"Fianna Fáil"],["Garret FitzGerald",1982,1987,"Fine Gael"],["Charles Haughey",1987,1992,"Fianna Fáil"],["Albert Reynolds",1992,1994,"Fianna Fáil"],["John Bruton",1994,1997,"Fine Gael"],["Bertie Ahern",1997,2008,"Fianna Fáil"],["Brian Cowen",2008,2011,"Fianna Fáil"],["Enda Kenny",2011,2017,"Fine Gael"],["Leo Varadkar",2017,2020,"Fine Gael"],["Micheál Martin",2020,2022,"Fianna Fáil"],["Leo Varadkar",2022,2024,"Fine Gael"],["Simon Harris",2024,2025,"Fine Gael"],["Micheál Martin",2025,0,"Fianna Fáil"]]},
-{id:"ua",n:"Ukraine",f:"🇺🇦",r:"Europa",c:"blue",st:"Präsident",rt:"Ministerpräsident",
- note:"Unabhängig seit 1991, davor Teil der Sowjetunion. Die meisten geschäftsführenden Regierungschefs sind nicht aufgeführt.",
- s:[["Leonid Krawtschuk",1991,1994],["Leonid Kutschma",1994,2005],["Wiktor Juschtschenko",2005,2010],["Wiktor Janukowytsch",2010,2014],["Oleksandr Turtschynow",2014,2014,"Übergangspräsident"],["Petro Poroschenko",2014,2019],["Wolodymyr Selenskyj",2019,0]],
- g:[["Witold Fokin",1991,1992],["Leonid Kutschma",1992,1993],["Juchym Swjahilskyj",1993,1994,"geschäftsführend"],["Witalij Masol",1994,1995],["Jewhen Martschuk",1995,1996],["Pawlo Lasarenko",1996,1997],["Walerij Pustowojtenko",1997,1999],["Wiktor Juschtschenko",1999,2001],["Anatolij Kinach",2001,2002],["Wiktor Janukowytsch",2002,2005],["Julija Tymoschenko",2005,2005],["Jurij Jechanurow",2005,2006],["Wiktor Janukowytsch",2006,2007],["Julija Tymoschenko",2007,2010],["Mykola Asarow",2010,2014],["Arsenij Jazenjuk",2014,2016],["Wolodymyr Hrojsman",2016,2019],["Oleksij Hontscharuk",2019,2020],["Denys Schmyhal",2020,2025],["Julija Swyrydenko",2025,2026],["Serhij Korezkyj",2026,0]]},
-{id:"gr",n:"Griechenland",f:"🇬🇷",r:"Europa",c:"blue",st:"Staatsoberhaupt",rt:"Ministerpräsident",
- note:"Bis 1973 Königreich, von 1967 bis 1974 Militärdiktatur, seit 1974 Republik. Zeiten mit vielen kurzen Regierungen sind zusammengefasst und werden später einzeln ergänzt.",
- s:[["Georg II.",1935,1947,"König"],["Paul",1947,1964,"König"],["Konstantin II.",1964,1973,"König, ab 1967 im Exil"],["Georgios Papadopoulos",1973,1973,"Präsident der Militärdiktatur"],["Phaidon Gizikis",1973,1974,"Präsident der Militärdiktatur"],["Michail Stasinopoulos",1974,1975,"Präsident"],["Konstantinos Tsatsos",1975,1980,"Präsident"],["Konstantinos Karamanlis",1980,1985,"Präsident"],["Christos Sartzetakis",1985,1990,"Präsident"],["Konstantinos Karamanlis",1990,1995,"Präsident"],["Konstantinos Stephanopoulos",1995,2005,"Präsident"],["Karolos Papoulias",2005,2015,"Präsident"],["Prokopis Pavlopoulos",2015,2020,"Präsident"],["Katerina Sakellaropoulou",2020,2025,"Präsidentin"],["Konstantinos Tasoulas",2025,0,"Präsident"]],
- g:[["Viele kurze Regierungen",1945,1955,"wird einzeln ergänzt"],["Konstantinos Karamanlis",1955,1963],["Mehrere kurze Regierungen",1963,1967,"u. a. Georgios Papandreou"],["Georgios Papadopoulos",1967,1973,"Militärdiktatur"],["Adamantios Androutsopoulos",1973,1974,"Militärdiktatur"],["Konstantinos Karamanlis",1974,1980,"Nea Dimokratia"],["Georgios Rallis",1980,1981,"Nea Dimokratia"],["Andreas Papandreou",1981,1989,"PASOK"],["Drei Übergangsregierungen",1989,1990,"Tzannetakis, Grivas, Zolotas"],["Konstantinos Mitsotakis",1990,1993,"Nea Dimokratia"],["Andreas Papandreou",1993,1996,"PASOK"],["Kostas Simitis",1996,2004,"PASOK"],["Kostas Karamanlis",2004,2009,"Nea Dimokratia"],["Giorgos Papandreou",2009,2011,"PASOK"],["Loukas Papadimos",2011,2012,"parteilos"],["Antonis Samaras",2012,2015,"Nea Dimokratia"],["Alexis Tsipras",2015,2019,"Syriza"],["Kyriakos Mitsotakis",2019,0,"Nea Dimokratia"]]},
-{id:"fi",n:"Finnland",f:"🇫🇮",r:"Europa",c:"blue",st:"Präsident",rt:"Ministerpräsident",
- note:"Die vielen Regierungen von 1945 bis 1987 sind zusammengefasst und werden später einzeln ergänzt.",
- s:[["Carl Gustaf Emil Mannerheim",1944,1946],["Juho Kusti Paasikivi",1946,1956],["Urho Kekkonen",1956,1982],["Mauno Koivisto",1982,1994],["Martti Ahtisaari",1994,2000],["Tarja Halonen",2000,2012],["Sauli Niinistö",2012,2024],["Alexander Stubb",2024,0]],
- g:[["Viele Regierungen",1945,1987,"u. a. Kekkonen, Fagerholm, Sorsa · wird einzeln ergänzt"],["Harri Holkeri",1987,1991],["Esko Aho",1991,1995],["Paavo Lipponen",1995,2003],["Anneli Jäätteenmäki",2003,2003],["Matti Vanhanen",2003,2010],["Mari Kiviniemi",2010,2011],["Jyrki Katainen",2011,2014],["Alexander Stubb",2014,2015],["Juha Sipilä",2015,2019],["Antti Rinne",2019,2019],["Sanna Marin",2019,2023],["Petteri Orpo",2023,0]]},
-{id:"hu",n:"Ungarn",f:"🇭🇺",r:"Europa",c:"green",st:"Machthaber / Präsident",rt:"Ministerpräsident",
- note:"Bis 1989 Volksrepublik: Dort hatte der Parteichef die Macht, deshalb steht er hier als Machthaber. Die Regierungschefs dieser Zeit sind zusammengefasst und werden später einzeln ergänzt.",
- s:[["Mátyás Rákosi",1945,1956,"Parteichef"],["Ernő Gerő",1956,1956,"Parteichef"],["János Kádár",1956,1988,"Parteichef"],["Károly Grósz",1988,1989,"Parteichef"],["Mátyás Szűrös",1989,1990,"Übergangspräsident"],["Árpád Göncz",1990,2000,"Präsident"],["Ferenc Mádl",2000,2005,"Präsident"],["László Sólyom",2005,2010,"Präsident"],["Pál Schmitt",2010,2012,"Präsident"],["János Áder",2012,2022,"Präsident"],["Katalin Novák",2022,2024,"Präsidentin"],["Tamás Sulyok",2024,2026,"Präsident"],["András Baka",2026,0,"Präsident"]],
- g:[["Regierungschefs der Volksrepublik",1945,1990,"u. a. Imre Nagy 1953–1955 und 1956 · wird einzeln ergänzt"],["József Antall",1990,1993],["Péter Boross",1993,1994],["Gyula Horn",1994,1998],["Viktor Orbán",1998,2002,"Fidesz"],["Péter Medgyessy",2002,2004],["Ferenc Gyurcsány",2004,2009],["Gordon Bajnai",2009,2010],["Viktor Orbán",2010,2026,"Fidesz"],["Péter Magyar",2026,0,"Tisza"]]},
-{id:"cz",n:"Tschechien / Tschechoslowakei",f:"🇨🇿",r:"Europa",c:"blue",st:"Präsident",rt:"Ministerpräsident",
- note:"Bis 1992 Tschechoslowakei, seit 1993 Tschechien. Von 1948 bis 1989 lag die Macht bei den Parteichefs (Gottwald, Novotný, Dubček, Husák, Jakeš). Die Regierungschefs der Tschechoslowakei werden später einzeln ergänzt.",
- s:[["Edvard Beneš",1945,1948],["Klement Gottwald",1948,1953,"zugleich Parteichef"],["Antonín Zápotocký",1953,1957],["Antonín Novotný",1957,1968,"zugleich Parteichef"],["Ludvík Svoboda",1968,1975],["Gustáv Husák",1975,1989,"zugleich Parteichef"],["Václav Havel",1989,1992,"Tschechoslowakei"],["Václav Havel",1993,2003,"Tschechien"],["Václav Klaus",2003,2013],["Miloš Zeman",2013,2023],["Petr Pavel",2023,0]],
- g:[["Regierungschefs der Tschechoslowakei",1945,1992,"wird einzeln ergänzt"],["Václav Klaus",1992,1997],["Josef Tošovský",1997,1998],["Miloš Zeman",1998,2002],["Vladimír Špidla",2002,2004],["Stanislav Gross",2004,2005],["Jiří Paroubek",2005,2006],["Mirek Topolánek",2006,2009],["Jan Fischer",2009,2010],["Petr Nečas",2010,2013],["Jiří Rusnok",2013,2014],["Bohuslav Sobotka",2014,2017],["Andrej Babiš",2017,2021],["Petr Fiala",2021,2025],["Andrej Babiš",2025,0]]},
-{id:"sk",n:"Slowakei",f:"🇸🇰",r:"Europa",c:"red",st:"Präsident",rt:"Ministerpräsident",
- note:"Eigener Staat seit 1993, davor Teil der Tschechoslowakei. 1998/99 war das Präsidentenamt unbesetzt.",
- s:[["Michal Kováč",1993,1998],["Rudolf Schuster",1999,2004],["Ivan Gašparovič",2004,2014],["Andrej Kiska",2014,2019],["Zuzana Čaputová",2019,2024],["Peter Pellegrini",2024,0]],
- g:[["Vladimír Mečiar",1993,1994],["Jozef Moravčík",1994,1994],["Vladimír Mečiar",1994,1998],["Mikuláš Dzurinda",1998,2006],["Robert Fico",2006,2010],["Iveta Radičová",2010,2012],["Robert Fico",2012,2018],["Peter Pellegrini",2018,2020],["Igor Matovič",2020,2021],["Eduard Heger",2021,2023],["Ľudovít Ódor",2023,2023],["Robert Fico",2023,0]]},
-{id:"ro",n:"Rumänien",f:"🇷🇴",r:"Europa",c:"gold",st:"Machthaber / Präsident",rt:"Ministerpräsident",
- note:"Bis 1947 Königreich, danach bis 1989 kommunistische Diktatur. Die Regierungschefs vor 1989 werden später einzeln ergänzt, ebenso einige sehr kurze Übergangsregierungen danach.",
- s:[["Michael I.",1940,1947,"König"],["Gheorghe Gheorghiu-Dej",1947,1965,"Parteichef"],["Nicolae Ceaușescu",1965,1989,"Parteichef, Diktator"],["Ion Iliescu",1989,1996,"Präsident"],["Emil Constantinescu",1996,2000,"Präsident"],["Ion Iliescu",2000,2004,"Präsident"],["Traian Băsescu",2004,2014,"Präsident"],["Klaus Johannis",2014,2025,"Präsident"],["Nicușor Dan",2025,0,"Präsident"]],
- g:[["Regierungschefs vor 1989",1945,1989,"wird einzeln ergänzt"],["Petre Roman",1989,1991],["Theodor Stolojan",1991,1992],["Nicolae Văcăroiu",1992,1996],["Victor Ciorbea",1996,1998],["Radu Vasile",1998,1999],["Mugur Isărescu",1999,2000],["Adrian Năstase",2000,2004],["Călin Popescu-Tăriceanu",2004,2008],["Emil Boc",2008,2012],["Victor Ponta",2012,2015],["Dacian Cioloș",2015,2017],["Sorin Grindeanu",2017,2017],["Mihai Tudose",2017,2018],["Viorica Dăncilă",2018,2019],["Ludovic Orban",2019,2020],["Florin Cîțu",2020,2021],["Nicolae Ciucă",2021,2023],["Marcel Ciolacu",2023,2025],["Ilie Bolojan",2025,0,"Ende 2026 nur noch geschäftsführend"]]},
-{id:"al",n:"Albanien",f:"🇦🇱",r:"Europa",c:"red",st:"Machthaber / Präsident",rt:"Ministerpräsident",
- note:"Bis 1991 kommunistische Diktatur: Dort hatte der Parteichef die Macht, deshalb steht er hier als Machthaber.",
- s:[["Enver Hoxha",1944,1985,"Parteichef, Diktator"],["Ramiz Alia",1985,1992,"Parteichef, ab 1991 Präsident"],["Sali Berisha",1992,1997,"Präsident"],["Rexhep Meidani",1997,2002,"Präsident"],["Alfred Moisiu",2002,2007,"Präsident"],["Bamir Topi",2007,2012,"Präsident"],["Bujar Nishani",2012,2017,"Präsident"],["Ilir Meta",2017,2022,"Präsident"],["Bajram Begaj",2022,0,"Präsident"]],
- g:[["Enver Hoxha",1944,1954],["Mehmet Shehu",1954,1981],["Adil Çarçani",1981,1991],["Drei kurze Regierungen",1991,1992,"Nano, Bufi, Ahmeti"],["Aleksandër Meksi",1992,1997],["Bashkim Fino",1997,1997],["Fatos Nano",1997,1998],["Pandeli Majko",1998,1999],["Ilir Meta",1999,2002],["Pandeli Majko",2002,2002],["Fatos Nano",2002,2005],["Sali Berisha",2005,2013],["Edi Rama",2013,0]]},
-{id:"ad",n:"Andorra",f:"🇦🇩",r:"Europa",c:"blue",st:"Staatsoberhaupt",rt:"Regierungschef",
- note:"Andorra hat zwei Staatsoberhäupter zugleich. Einen eigenen Regierungschef gibt es erst seit 1982.",
- s:[["Zwei Kofürsten: Bischof von Urgell und Frankreichs Staatsoberhaupt",1945,0,"Ende 2026: Josep-Lluís Serrano Pentinat und Emmanuel Macron"]],
- g:[["Òscar Ribas Reig",1982,1984],["Josep Pintat-Solans",1984,1990],["Òscar Ribas Reig",1990,1994],["Marc Forné Molné",1994,2005],["Albert Pintat",2005,2009],["Jaume Bartumeu",2009,2011],["Antoni Martí",2011,2019],["Xavier Espot Zamora",2019,0]]},
-{id:"by",n:"Belarus",f:"🇧🇾",r:"Europa",c:"green",st:"Staatsoberhaupt",rt:"Ministerpräsident",
- note:"Unabhängig seit 1991, davor Teil der Sowjetunion.",
- s:[["Stanislau Schuschkewitsch",1991,1994,"Parlamentspräsident"],["Aljaksandr Lukaschenka",1994,0,"Präsident"]],
- g:[["Wjatschaslau Kebitsch",1991,1994],["Michail Tschyhir",1994,1996],["Sjarhej Linh",1996,2000],["Uladsimir Jarmoschyn",2000,2001],["Henads Nawizki",2001,2003],["Sjarhej Sidorski",2003,2010],["Michail Mjasnikowitsch",2010,2014],["Andrej Kabjakou",2014,2018],["Sjarhej Rumas",2018,2020],["Raman Haloutschenka",2020,2025],["Aljaksandr Turtschyn",2025,0]]},
-{id:"ba",n:"Bosnien und Herzegowina",f:"🇧🇦",r:"Europa",c:"gold",st:"Staatsoberhaupt",rt:"Vorsitz des Ministerrats",
- note:"Unabhängig seit 1992, davor Teil Jugoslawiens. Seit 1996 gibt es ein Staatspräsidium mit drei Mitgliedern, deren Vorsitz alle acht Monate wechselt. Die einzelnen Mitglieder und Regierungschefs werden später ergänzt.",
- s:[["Alija Izetbegović",1990,1996,"Vorsitzender des Präsidiums"],["Staatspräsidium mit drei Mitgliedern",1996,0,"Ende 2026: Denis Bećirović, Željka Cvijanović, Željko Komšić"]],
- g:[["Mehrere Vorsitzende des Ministerrats",1997,2023,"wird einzeln ergänzt"],["Borjana Krišto",2023,0]]},
-{id:"bg",n:"Bulgarien",f:"🇧🇬",r:"Europa",c:"green",st:"Machthaber / Präsident",rt:"Ministerpräsident",
- note:"Bis 1946 Königreich, danach bis 1989 kommunistische Diktatur. Die Regierungschefs vor 1990 und einige kurze Übergangsregierungen werden später einzeln ergänzt.",
- s:[["Simeon II.",1943,1946,"Zar (als Kind, mit Regentschaft)"],["Georgi Dimitrow",1946,1949,"Regierungs- und Parteichef"],["Walko Tscherwenkow",1949,1954,"Parteichef"],["Todor Schiwkow",1954,1989,"Parteichef"],["Petar Mladenow",1989,1990],["Schelju Schelew",1990,1997,"Präsident"],["Petar Stojanow",1997,2002,"Präsident"],["Georgi Parwanow",2002,2012,"Präsident"],["Rossen Plewneliew",2012,2017,"Präsident"],["Rumen Radew",2017,2026,"Präsident"],["Iliana Jotowa",2026,0,"Präsidentin"]],
- g:[["Regierungschefs vor 1990",1945,1990,"wird einzeln ergänzt"],["Andrei Lukanow",1990,1990],["Dimitar Popow",1990,1991],["Filip Dimitrow",1991,1992],["Ljuben Berow",1992,1994],["Reneta Indschowa",1994,1995,"Übergang"],["Schan Widenow",1995,1997],["Iwan Kostow",1997,2001],["Simeon Sakskoburggotski",2001,2005,"der frühere Zar Simeon II."],["Sergei Stanischew",2005,2009],["Bojko Borissow",2009,2013],["Plamen Orescharski",2013,2014],["Bojko Borissow",2014,2021,"Anfang 2017 kurze Übergangsregierung"],["Mehrere Übergangsregierungen",2021,2021],["Kiril Petkow",2021,2022],["Galab Donew",2022,2023,"Übergang"],["Nikolai Denkow",2023,2024],["Dimitar Glawtschew",2024,2025,"Übergang"],["Rossen Scheljaskow",2025,2026],["Rumen Radew",2026,0,"der frühere Präsident"]]},
-{id:"ee",n:"Estland",f:"🇪🇪",r:"Europa",c:"blue",st:"Präsident",rt:"Ministerpräsident",
- note:"Von 1940 bis 1991 von der Sowjetunion besetzt. Aufgeführt ist die Zeit seit der wiedererlangten Unabhängigkeit. Für 2026 wurde Ülle Madise zur nächsten Präsidentin gewählt.",
- s:[["Lennart Meri",1992,2001],["Arnold Rüütel",2001,2006],["Toomas Hendrik Ilves",2006,2016],["Kersti Kaljulaid",2016,2021],["Alar Karis",2021,0]],
- g:[["Edgar Savisaar",1990,1992],["Tiit Vähi",1992,1992],["Mart Laar",1992,1994],["Andres Tarand",1994,1995],["Tiit Vähi",1995,1997],["Mart Siimann",1997,1999],["Mart Laar",1999,2002],["Siim Kallas",2002,2003],["Juhan Parts",2003,2005],["Andrus Ansip",2005,2014],["Taavi Rõivas",2014,2016],["Jüri Ratas",2016,2021],["Kaja Kallas",2021,2024],["Kristen Michal",2024,0]]},
-{id:"is",n:"Island",f:"🇮🇸",r:"Europa",c:"blue",st:"Präsident",rt:"Ministerpräsident",
- note:"Republik seit 1944. Die vielen Regierungen von 1945 bis 1991 werden später einzeln ergänzt.",
- s:[["Sveinn Björnsson",1944,1952],["Ásgeir Ásgeirsson",1952,1968],["Kristján Eldjárn",1968,1980],["Vigdís Finnbogadóttir",1980,1996],["Ólafur Ragnar Grímsson",1996,2016],["Guðni Th. Jóhannesson",2016,2024],["Halla Tómasdóttir",2024,0]],
- g:[["Viele Regierungen",1945,1991,"wird einzeln ergänzt"],["Davíð Oddsson",1991,2004],["Halldór Ásgrímsson",2004,2006],["Geir Haarde",2006,2009],["Jóhanna Sigurðardóttir",2009,2013],["Sigmundur Davíð Gunnlaugsson",2013,2016],["Sigurður Ingi Jóhannsson",2016,2017],["Bjarni Benediktsson",2017,2017],["Katrín Jakobsdóttir",2017,2024],["Bjarni Benediktsson",2024,2024],["Kristrún Frostadóttir",2024,0]]},
-{id:"xk",n:"Kosovo",f:"🇽🇰",r:"Europa",c:"blue",st:"Präsident",rt:"Ministerpräsident",
- note:"Unabhängigkeit 2008 erklärt, davor Teil Serbiens. Nicht alle Staaten erkennen das Kosovo an. Kurze geschäftsführende Präsidenten 2010/11 sind nicht aufgeführt.",
- s:[["Fatmir Sejdiu",2008,2010],["Atifete Jahjaga",2011,2016],["Hashim Thaçi",2016,2020],["Vjosa Osmani",2020,2026],["Albulena Haxhiu",2026,0,"geschäftsführend"]],
- g:[["Hashim Thaçi",2008,2014],["Isa Mustafa",2014,2017],["Ramush Haradinaj",2017,2020],["Albin Kurti",2020,2020],["Avdullah Hoti",2020,2021],["Albin Kurti",2021,0]]},
-{id:"hr",n:"Kroatien",f:"🇭🇷",r:"Europa",c:"red",st:"Präsident",rt:"Ministerpräsident",
- note:"Unabhängig seit 1991, davor Teil Jugoslawiens.",
- s:[["Franjo Tuđman",1990,1999],["Stjepan Mesić",2000,2010],["Ivo Josipović",2010,2015],["Kolinda Grabar-Kitarović",2015,2020],["Zoran Milanović",2020,0]],
- g:[["Stjepan Mesić",1990,1990],["Josip Manolić",1990,1991],["Franjo Gregurić",1991,1992],["Hrvoje Šarinić",1992,1993],["Nikica Valentić",1993,1995],["Zlatko Mateša",1995,2000],["Ivica Račan",2000,2003],["Ivo Sanader",2003,2009],["Jadranka Kosor",2009,2011],["Zoran Milanović",2011,2016],["Tihomir Orešković",2016,2016],["Andrej Plenković",2016,0]]},
-{id:"lv",n:"Lettland",f:"🇱🇻",r:"Europa",c:"red",st:"Staatsoberhaupt",rt:"Ministerpräsident",
- note:"Von 1940 bis 1991 von der Sowjetunion besetzt. Aufgeführt ist die Zeit seit der wiedererlangten Unabhängigkeit.",
- s:[["Anatolijs Gorbunovs",1990,1993,"Parlamentspräsident"],["Guntis Ulmanis",1993,1999,"Präsident"],["Vaira Vīķe-Freiberga",1999,2007,"Präsidentin"],["Valdis Zatlers",2007,2011,"Präsident"],["Andris Bērziņš",2011,2015,"Präsident"],["Raimonds Vējonis",2015,2019,"Präsident"],["Egils Levits",2019,2023,"Präsident"],["Edgars Rinkēvičs",2023,0,"Präsident"]],
- g:[["Ivars Godmanis",1990,1993],["Valdis Birkavs",1993,1994],["Māris Gailis",1994,1995],["Andris Šķēle",1995,1997],["Guntars Krasts",1997,1998],["Vilis Krištopans",1998,1999],["Andris Šķēle",1999,2000],["Andris Bērziņš",2000,2002],["Einars Repše",2002,2004],["Indulis Emsis",2004,2004],["Aigars Kalvītis",2004,2007],["Ivars Godmanis",2007,2009],["Valdis Dombrovskis",2009,2014],["Laimdota Straujuma",2014,2016],["Māris Kučinskis",2016,2019],["Krišjānis Kariņš",2019,2023],["Evika Siliņa",2023,2026],["Andris Kulbergs",2026,0]]},
-{id:"li",n:"Liechtenstein",f:"🇱🇮",r:"Europa",c:"blue",st:"Fürst",rt:"Regierungschef",
- note:"Seit 2004 führt Erbprinz Alois die Amtsgeschäfte für seinen Vater Hans-Adam II.",
- s:[["Franz Josef II.",1938,1989],["Hans-Adam II.",1989,0]],
- g:[["Alexander Frick",1945,1962],["Gerard Batliner",1962,1970],["Alfred Hilbe",1970,1974],["Walter Kieber",1974,1978],["Hans Brunhart",1978,1993],["Markus Büchel",1993,1993],["Mario Frick",1993,2001],["Otmar Hasler",2001,2009],["Klaus Tschütscher",2009,2013],["Adrian Hasler",2013,2021],["Daniel Risch",2021,2025],["Brigitte Haas",2025,0]]},
-{id:"lt",n:"Litauen",f:"🇱🇹",r:"Europa",c:"gold",st:"Staatsoberhaupt",rt:"Ministerpräsident",
- note:"Von 1940 bis 1990 von der Sowjetunion besetzt. Aufgeführt ist die Zeit seit der wiedererlangten Unabhängigkeit.",
- s:[["Vytautas Landsbergis",1990,1992,"Parlamentspräsident"],["Algirdas Brazauskas",1992,1998,"Präsident"],["Valdas Adamkus",1998,2003,"Präsident"],["Rolandas Paksas",2003,2004,"Präsident"],["Valdas Adamkus",2004,2009,"Präsident"],["Dalia Grybauskaitė",2009,2019,"Präsidentin"],["Gitanas Nausėda",2019,0,"Präsident"]],
- g:[["Kazimira Prunskienė",1990,1991],["Gediminas Vagnorius",1991,1992],["Zwei kurze Regierungen",1992,1993,"Abišala, Lubys"],["Adolfas Šleževičius",1993,1996],["Laurynas Stankevičius",1996,1996],["Gediminas Vagnorius",1996,1999],["Rolandas Paksas",1999,1999],["Andrius Kubilius",1999,2000],["Rolandas Paksas",2000,2001],["Algirdas Brazauskas",2001,2006],["Gediminas Kirkilas",2006,2008],["Andrius Kubilius",2008,2012],["Algirdas Butkevičius",2012,2016],["Saulius Skvernelis",2016,2020],["Ingrida Šimonytė",2020,2024],["Gintautas Paluckas",2024,2025],["Inga Ruginienė",2025,2026],["Mindaugas Sinkevičius",2026,0]]},
-{id:"lu",n:"Luxemburg",f:"🇱🇺",r:"Europa",c:"blue",st:"Großherzog",rt:"Premierminister",
- s:[["Charlotte",1919,1964,"Großherzogin"],["Jean",1964,2000],["Henri",2000,2025],["Guillaume V.",2025,0]],
- g:[["Pierre Dupong",1937,1953],["Joseph Bech",1953,1958],["Pierre Frieden",1958,1959],["Pierre Werner",1959,1974],["Gaston Thorn",1974,1979],["Pierre Werner",1979,1984],["Jacques Santer",1984,1995],["Jean-Claude Juncker",1995,2013],["Xavier Bettel",2013,2023],["Luc Frieden",2023,0]]},
-{id:"mt",n:"Malta",f:"🇲🇹",r:"Europa",c:"red",st:"Staatsoberhaupt",rt:"Premierminister",
- note:"Unabhängig seit 1964, Republik seit 1974.",
- s:[["Elisabeth II.",1964,1974,"Königin"],["Anthony Mamo",1974,1976,"Präsident"],["Anton Buttigieg",1976,1981,"Präsident"],["Agatha Barbara",1982,1987,"Präsidentin"],["Paul Xuereb",1987,1989,"geschäftsführend"],["Ċensu Tabone",1989,1994,"Präsident"],["Ugo Mifsud Bonnici",1994,1999,"Präsident"],["Guido de Marco",1999,2004,"Präsident"],["Eddie Fenech Adami",2004,2009,"Präsident"],["George Abela",2009,2014,"Präsident"],["Marie-Louise Coleiro Preca",2014,2019,"Präsidentin"],["George Vella",2019,2024,"Präsident"],["Myriam Spiteri Debono",2024,0,"Präsidentin"]],
- g:[["Giorgio Borg Olivier",1964,1971],["Dom Mintoff",1971,1984],["Karmenu Mifsud Bonnici",1984,1987],["Eddie Fenech Adami",1987,1996],["Alfred Sant",1996,1998],["Eddie Fenech Adami",1998,2004],["Lawrence Gonzi",2004,2013],["Joseph Muscat",2013,2020],["Robert Abela",2020,0]]},
-{id:"md",n:"Moldau",f:"🇲🇩",r:"Europa",c:"gold",st:"Präsident",rt:"Ministerpräsident",
- note:"Unabhängig seit 1991, davor Teil der Sowjetunion. Die vielen Regierungen von 1991 bis 2019 werden später einzeln ergänzt.",
- s:[["Mircea Snegur",1990,1997],["Petru Lucinschi",1997,2001],["Vladimir Voronin",2001,2009],["Geschäftsführende Präsidenten",2009,2012,"Ghimpu, Filat, Lupu"],["Nicolae Timofti",2012,2016],["Igor Dodon",2016,2020],["Maia Sandu",2020,0]],
- g:[["Viele Regierungen",1991,2019,"wird einzeln ergänzt"],["Ion Chicu",2019,2020],["Natalia Gavrilița",2021,2023],["Dorin Recean",2023,2025],["Alexandru Munteanu",2025,2026],["Vasile Tofan",2026,0]]},
-{id:"mc",n:"Monaco",f:"🇲🇨",r:"Europa",c:"red",st:"Fürst",rt:"Staatsminister",
- note:"Die Staatsminister vor 2025 werden später einzeln ergänzt.",
- s:[["Louis II.",1922,1949],["Rainier III.",1949,2005],["Albert II.",2005,0]],
- g:[["Mehrere Staatsminister",1945,2025,"wird einzeln ergänzt"],["Christophe Mirmand",2025,0]]},
-{id:"me",n:"Montenegro",f:"🇲🇪",r:"Europa",c:"gold",st:"Präsident",rt:"Ministerpräsident",
- note:"Unabhängig seit 2006, davor Teil Jugoslawiens bzw. von Serbien und Montenegro.",
- s:[["Filip Vujanović",2003,2018,"bis 2006 als Teilrepublik"],["Milo Đukanović",2018,2023],["Jakov Milatović",2023,0]],
- g:[["Milo Đukanović",2006,2006],["Željko Šturanović",2006,2008],["Milo Đukanović",2008,2010],["Igor Lukšić",2010,2012],["Milo Đukanović",2012,2016],["Duško Marković",2016,2020],["Zdravko Krivokapić",2020,2022],["Dritan Abazović",2022,2023],["Milojko Spajić",2023,0]]},
-{id:"mk",n:"Nordmazedonien",f:"🇲🇰",r:"Europa",c:"orange",st:"Präsident",rt:"Ministerpräsident",
- note:"Unabhängig seit 1991, davor Teil Jugoslawiens. Kurze Übergangsregierungen sind nicht aufgeführt.",
- s:[["Kiro Gligorov",1991,1999],["Boris Trajkovski",1999,2004],["Branko Crvenkovski",2004,2009],["Gjorge Ivanov",2009,2019],["Stevo Pendarovski",2019,2024],["Gordana Siljanovska-Davkova",2024,0]],
- g:[["Nikola Kljusev",1991,1992],["Branko Crvenkovski",1992,1998],["Ljubčo Georgievski",1998,2002],["Branko Crvenkovski",2002,2004],["Vlado Bučkovski",2004,2006],["Nikola Gruevski",2006,2016],["Zoran Zaev",2017,2022],["Dimitar Kovačevski",2022,2024],["Hristijan Mickoski",2024,0]]},
-{id:"sm",n:"San Marino",f:"🇸🇲",r:"Europa",c:"blue",st:"Staatsoberhaupt",
- note:"San Marino wird von zwei „Capitani Reggenti“ gemeinsam geführt, die alle sechs Monate neu gewählt werden. Die einzelnen Namen sind deshalb nicht aufgeführt.",
- s:[["Zwei Capitani Reggenti (Wechsel alle sechs Monate)",1945,0,"Ende 2026: Alice Mina und Vladimiro Selva"]]},
-{id:"rs",n:"Serbien / Jugoslawien",f:"🇷🇸",r:"Europa",c:"red",st:"Machthaber / Präsident",rt:"Ministerpräsident",
- note:"Bis 1992 Jugoslawien, danach Bundesrepublik Jugoslawien bzw. Serbien und Montenegro, seit 2006 Serbien. Die Regierungschefs vor 2001 werden später einzeln ergänzt.",
- s:[["Josip Broz Tito",1945,1980,"Jugoslawien · Regierungschef, ab 1953 Präsident"],["Kollektives Staatspräsidium",1980,1989,"Vorsitz wechselte jährlich"],["Slobodan Milošević",1989,2000,"Präsident Serbiens, ab 1997 Jugoslawiens"],["Vojislav Koštunica",2000,2003,"Präsident Jugoslawiens"],["Boris Tadić",2004,2012,"Präsident Serbiens"],["Tomislav Nikolić",2012,2017],["Aleksandar Vučić",2017,2026],["Ana Brnabić",2026,0,"geschäftsführend"]],
- g:[["Regierungschefs Jugoslawiens und Serbiens",1945,2001,"wird einzeln ergänzt"],["Zoran Đinđić",2001,2003],["Zoran Živković",2003,2004],["Vojislav Koštunica",2004,2008],["Mirko Cvetković",2008,2012],["Ivica Dačić",2012,2014],["Aleksandar Vučić",2014,2017],["Ana Brnabić",2017,2024],["Miloš Vučević",2024,2025],["Đuro Macut",2025,0]]},
-{id:"si",n:"Slowenien",f:"🇸🇮",r:"Europa",c:"green",st:"Präsident",rt:"Ministerpräsident",
- note:"Unabhängig seit 1991, davor Teil Jugoslawiens. Im Jahr 2000 regierte einige Monate Andrej Bajuk.",
- s:[["Milan Kučan",1991,2002],["Janez Drnovšek",2002,2007],["Danilo Türk",2007,2012],["Borut Pahor",2012,2022],["Nataša Pirc Musar",2022,0]],
- g:[["Lojze Peterle",1990,1992],["Janez Drnovšek",1992,2002],["Anton Rop",2002,2004],["Janez Janša",2004,2008],["Borut Pahor",2008,2012],["Janez Janša",2012,2013],["Alenka Bratušek",2013,2014],["Miro Cerar",2014,2018],["Marjan Šarec",2018,2020],["Janez Janša",2020,2022],["Robert Golob",2022,2026],["Janez Janša",2026,0]]},
-{id:"va",n:"Vatikanstadt",f:"🇻🇦",r:"Europa",c:"gold",st:"Papst",
- note:"Der Papst ist Staatsoberhaupt der Vatikanstadt.",
- s:[["Pius XII.",1939,1958],["Johannes XXIII.",1958,1963],["Paul VI.",1963,1978],["Johannes Paul I.",1978,1978],["Johannes Paul II.",1978,2005],["Benedikt XVI.",2005,2013],["Franziskus",2013,2025],["Leo XIV.",2025,0]]},
-{id:"cy",n:"Zypern",f:"🇨🇾",r:"Europa",c:"orange",st:"Präsident",
- note:"Unabhängig seit 1960. Der Präsident ist zugleich Regierungschef. Seit 1974 ist die Insel geteilt.",
- s:[["Makarios III.",1960,1977,"1974 kurz durch einen Putsch gestürzt"],["Spyros Kyprianou",1977,1988],["Georgios Vasiliou",1988,1993],["Glafkos Klerides",1993,2003],["Tassos Papadopoulos",2003,2008],["Dimitris Christofias",2008,2013],["Nikos Anastasiadis",2013,2023],["Nikos Christodoulidis",2023,0]]},
-{id:"af",n:"Afghanistan",f:"🇦🇫",r:"Asien",c:"green",st:"Staatsoberhaupt / Machthaber",rt:"Regierungschef",
- note:"Bis 1973 Königreich. Seit 2021 regieren wieder die Taliban, deren Regierung international kaum anerkannt ist. Die Regierungschefs vor 2021 werden später einzeln ergänzt.",
- s:[["Mohammed Zahir Schah",1933,1973,"König"],["Mohammed Daoud Khan",1973,1978,"Präsident"],["Nur Muhammad Taraki",1978,1979],["Hafizullah Amin",1979,1979],["Babrak Karmal",1979,1986],["Mohammed Nadschibullah",1986,1992],["Burhanuddin Rabbani",1992,1996,"Präsident"],["Mullah Mohammed Omar",1996,2001,"Taliban"],["Hamid Karzai",2001,2014,"Präsident"],["Aschraf Ghani",2014,2021,"Präsident"],["Hibatullah Achundsada",2021,0,"Oberster Führer der Taliban"]],
- g:[["Regierungschefs vor 2021",1945,2021,"wird einzeln ergänzt"],["Hasan Achund",2021,0,"Taliban"]]},
-{id:"am",n:"Armenien",f:"🇦🇲",r:"Asien",c:"orange",st:"Präsident",rt:"Ministerpräsident",
- note:"Unabhängig seit 1991, davor Teil der Sowjetunion. Seit 2018 liegt die Macht beim Ministerpräsidenten. Die Regierungschefs davor werden später einzeln ergänzt.",
- s:[["Lewon Ter-Petrosjan",1991,1998],["Robert Kotscharjan",1998,2008],["Sersch Sargsjan",2008,2018],["Armen Sarkissjan",2018,2022],["Wahagn Chatschaturjan",2022,0]],
- g:[["Viele Regierungschefs",1991,2018,"wird einzeln ergänzt"],["Nikol Paschinjan",2018,0]]},
-{id:"az",n:"Aserbaidschan",f:"🇦🇿",r:"Asien",c:"blue",st:"Präsident",rt:"Ministerpräsident",
- note:"Unabhängig seit 1991, davor Teil der Sowjetunion.",
- s:[["Ajas Mutalibow",1991,1992],["Abulfas Eltschibej",1992,1993],["Heydär Äliyev",1993,2003],["İlham Äliyev",2003,0]],
- g:[["Mehrere Regierungschefs",1991,1996,"wird einzeln ergänzt"],["Artur Rasizadä",1996,2018,"2003 kurz İlham Äliyev"],["Novruz Mämmädov",2018,2019],["Äli Äsädov",2019,0]]},
-{id:"bh",n:"Bahrain",f:"🇧🇭",r:"Asien",c:"red",st:"Emir / König",rt:"Premierminister",
- note:"Unabhängig seit 1971, Königreich seit 2002.",
- s:[["Isa bin Salman Al Chalifa",1961,1999,"Emir"],["Hamad bin Isa Al Chalifa",1999,0,"Emir, seit 2002 König"]],
- g:[["Chalifa bin Salman Al Chalifa",1971,2020],["Salman bin Hamad Al Chalifa",2020,0,"Kronprinz"]]},
-{id:"bd",n:"Bangladesch",f:"🇧🇩",r:"Asien",c:"green",st:"Regierungschef / Machthaber",
- note:"Unabhängig seit 1971, davor Teil Pakistans. Aufgeführt ist, wer das Land tatsächlich regierte. Der Präsident hat seit 1991 vor allem repräsentative Aufgaben (Ende 2026: Mirza Fakhrul Islam Alamgir).",
- s:[["Sheikh Mujibur Rahman",1971,1975,"Staatsgründer"],["Ziaur Rahman",1975,1981,"Militärherrscher, Präsident"],["Abdus Sattar",1981,1982,"Präsident"],["Hussain Muhammad Ershad",1982,1990,"Militärherrscher"],["Khaleda Zia",1991,1996,"Premierministerin"],["Sheikh Hasina",1996,2001,"Premierministerin"],["Khaleda Zia",2001,2006,"Premierministerin"],["Übergangsregierungen",2006,2009],["Sheikh Hasina",2009,2024,"Premierministerin"],["Muhammad Yunus",2024,2026,"Chef der Übergangsregierung"],["Tarique Rahman",2026,0,"Premierminister"]]},
-{id:"bt",n:"Bhutan",f:"🇧🇹",r:"Asien",c:"orange",st:"König",rt:"Premierminister",
- note:"Gewählte Regierungen gibt es seit 2008. Zwischen den Wahlen führten kurz Übergangsregierungen.",
- s:[["Jigme Wangchuck",1926,1952],["Jigme Dorji Wangchuck",1952,1972],["Jigme Singye Wangchuck",1972,2006],["Jigme Khesar Namgyel Wangchuck",2006,0]],
- g:[["Jigme Thinley",2008,2013],["Tshering Tobgay",2013,2018],["Lotay Tshering",2018,2023],["Tshering Tobgay",2024,0]]},
-{id:"bn",n:"Brunei",f:"🇧🇳",r:"Asien",c:"gold",st:"Sultan",
- note:"Unabhängig seit 1984. Der Sultan ist zugleich Regierungschef.",
- s:[["Omar Ali Saifuddien III.",1950,1967],["Hassanal Bolkiah",1967,0]]},
-{id:"ge",n:"Georgien",f:"🇬🇪",r:"Asien",c:"red",st:"Präsident",rt:"Ministerpräsident",
- note:"Unabhängig seit 1991, davor Teil der Sowjetunion. Die Regierungschefs vor 2012 werden später einzeln ergänzt.",
- s:[["Swiad Gamsachurdia",1991,1992],["Eduard Schewardnadse",1992,2003],["Micheil Saakaschwili",2004,2013],["Giorgi Margwelaschwili",2013,2018],["Salome Surabischwili",2018,2024],["Micheil Kawelaschwili",2024,0]],
- g:[["Regierungschefs vor 2012",1991,2012,"wird einzeln ergänzt"],["Bidsina Iwanischwili",2012,2013],["Irakli Gharibaschwili",2013,2015],["Giorgi Kwirikaschwili",2015,2018],["Mamuka Bachtadse",2018,2019],["Giorgi Gacharia",2019,2021],["Irakli Gharibaschwili",2021,2024],["Irakli Kobachidse",2024,0]]},
-{id:"id",n:"Indonesien",f:"🇮🇩",r:"Asien",c:"red",st:"Präsident",
- note:"Unabhängigkeit 1945 erklärt. Der Präsident ist zugleich Regierungschef.",
- s:[["Sukarno",1945,1967],["Suharto",1967,1998,"Militärherrschaft („Neue Ordnung“)"],["Bacharuddin Jusuf Habibie",1998,1999],["Abdurrahman Wahid",1999,2001],["Megawati Sukarnoputri",2001,2004],["Susilo Bambang Yudhoyono",2004,2014],["Joko Widodo",2014,2024],["Prabowo Subianto",2024,0]]},
-{id:"iq",n:"Irak",f:"🇮🇶",r:"Asien",c:"red",st:"Staatsoberhaupt",rt:"Ministerpräsident",
- note:"Bis 1958 Königreich. Seit 2005 liegt die Regierungsmacht beim Ministerpräsidenten. Die Regierungschefs vor 2004 werden später einzeln ergänzt.",
- s:[["Faisal II.",1939,1958,"König"],["Abd al-Karim Qasim",1958,1963,"nach dem Putsch von 1958"],["Abd as-Salam Arif",1963,1966,"Präsident"],["Abd ar-Rahman Arif",1966,1968,"Präsident"],["Ahmad Hasan al-Bakr",1968,1979,"Präsident"],["Saddam Hussein",1979,2003,"Präsident, Diktator"],["Übergangsverwaltung unter Führung der USA",2003,2004],["Ghazi al-Yawar",2004,2005,"Präsident"],["Dschalal Talabani",2005,2014,"Präsident"],["Fuad Masum",2014,2018,"Präsident"],["Barham Salih",2018,2022,"Präsident"],["Abdul Latif Raschid",2022,2026,"Präsident"],["Nizar Amidi",2026,0,"Präsident"]],
- g:[["Regierungschefs vor 2004",1945,2003,"wird einzeln ergänzt"],["Iyad Allawi",2004,2005],["Ibrahim al-Dschafari",2005,2006],["Nuri al-Maliki",2006,2014],["Haider al-Abadi",2014,2018],["Adil Abd al-Mahdi",2018,2020],["Mustafa al-Kadhimi",2020,2022],["Mohammed Schia as-Sudani",2022,2026],["Ali al-Zaidi",2026,0]]},
-{id:"ir",n:"Iran",f:"🇮🇷",r:"Asien",c:"green",st:"Schah / Oberster Führer",rt:"Präsident",
- note:"Bis 1979 Monarchie unter dem Schah, seitdem Islamische Republik. Die höchste Macht hat der Oberste Führer, der Präsident führt die Regierung. Die Ministerpräsidenten der Schah-Zeit werden später einzeln ergänzt.",
- s:[["Mohammad Reza Pahlavi",1941,1979,"Schah"],["Ruhollah Chomeini",1979,1989,"Oberster Führer"],["Ali Chamenei",1989,2026,"Oberster Führer"],["Modschtaba Chamenei",2026,0,"Oberster Führer"]],
- g:[["Ministerpräsidenten der Schah-Zeit",1945,1979,"u. a. Mohammad Mossadegh 1951–1953 · wird einzeln ergänzt"],["Abolhassan Banisadr",1980,1981],["Ali Chamenei",1981,1989],["Akbar Haschemi Rafsandschani",1989,1997],["Mohammad Chatami",1997,2005],["Mahmud Ahmadinedschad",2005,2013],["Hassan Rohani",2013,2021],["Ebrahim Raisi",2021,2024],["Massud Peseschkian",2024,0]]},
-{id:"ye",n:"Jemen",f:"🇾🇪",r:"Asien",c:"red",st:"Staatsoberhaupt",rt:"Ministerpräsident",
- note:"Bis 1990 gab es zwei Staaten (Nord- und Südjemen). Seit 2014 herrscht Bürgerkrieg, Teile des Landes kontrollieren die Huthi. Aufgeführt ist die international anerkannte Führung. Frühere Zeiten werden später einzeln ergänzt.",
- s:[["Nord- und Südjemen getrennt",1945,1978,"wird einzeln ergänzt"],["Ali Abdullah Salih",1978,2012,"bis 1990 Präsident des Nordjemen"],["Abed Rabbo Mansur Hadi",2012,2022,"Präsident"],["Raschad al-Alimi",2022,0,"Vorsitzender des Präsidialrats"]],
- g:[["Viele Regierungschefs",1990,2026,"wird einzeln ergänzt"],["Schaja az-Zindani",2026,0]]},
-{id:"jo",n:"Jordanien",f:"🇯🇴",r:"Asien",c:"red",st:"König",rt:"Ministerpräsident",
- note:"Unabhängig seit 1946. Die Ministerpräsidenten wechseln sehr häufig und werden später einzeln ergänzt.",
- s:[["Abdallah I.",1946,1951],["Talal",1951,1952],["Hussein",1952,1999],["Abdallah II.",1999,0]],
- g:[["Sehr viele Regierungen",1946,2024,"wird einzeln ergänzt"],["Dschafar Hassan",2024,0]]},
-{id:"kh",n:"Kambodscha",f:"🇰🇭",r:"Asien",c:"blue",st:"Staatsoberhaupt / Machthaber",rt:"Premierminister",
- note:"Von 1975 bis 1979 Terrorherrschaft der Roten Khmer. Seit 1993 wieder Königreich. Die Regierungschefs vor 1985 werden später einzeln ergänzt.",
- s:[["Norodom Sihanouk",1941,1970,"König, ab 1960 Staatschef"],["Lon Nol",1970,1975],["Pol Pot",1975,1979,"Rote Khmer, Diktator"],["Heng Samrin",1979,1991],["Norodom Sihanouk",1991,2004,"ab 1993 wieder König"],["Norodom Sihamoni",2004,0,"König"]],
- g:[["Regierungschefs vor 1985",1945,1985,"wird einzeln ergänzt"],["Hun Sen",1985,2023,"1993–1997 gemeinsam mit Norodom Ranariddh"],["Hun Manet",2023,0]]},
-{id:"kz",n:"Kasachstan",f:"🇰🇿",r:"Asien",c:"blue",st:"Präsident",rt:"Ministerpräsident",
- note:"Unabhängig seit 1991, davor Teil der Sowjetunion.",
- s:[["Nursultan Nasarbajew",1990,2019],["Kassym-Schomart Tokajew",2019,0]],
- g:[["Sergei Tereschtschenko",1991,1994],["Akeschan Kaschegeldin",1994,1997],["Nurlan Balgimbajew",1997,1999],["Kassym-Schomart Tokajew",1999,2002],["Imangali Tasmagambetow",2002,2003],["Danial Achmetow",2003,2007],["Kärim Mässimow",2007,2012],["Serik Achmetow",2012,2014],["Kärim Mässimow",2014,2016],["Baqytschan Saghyntajew",2016,2019],["Asqar Mamin",2019,2022],["Älichan Smajylow",2022,2024],["Olschas Bektenow",2024,0]]},
-{id:"qa",n:"Katar",f:"🇶🇦",r:"Asien",c:"red",st:"Emir",rt:"Premierminister",
- note:"Unabhängig seit 1971. Bis 1996 führte der Emir die Regierung selbst.",
- s:[["Ahmad bin Ali Al Thani",1960,1972],["Chalifa bin Hamad Al Thani",1972,1995],["Hamad bin Chalifa Al Thani",1995,2013],["Tamim bin Hamad Al Thani",2013,0]],
- g:[["Abdullah bin Chalifa Al Thani",1996,2007],["Hamad bin Dschasim Al Thani",2007,2013],["Abdullah bin Nasser Al Thani",2013,2020],["Chalid bin Chalifa Al Thani",2020,2023],["Mohammed bin Abdulrahman Al Thani",2023,0]]},
-{id:"kg",n:"Kirgisistan",f:"🇰🇬",r:"Asien",c:"red",st:"Präsident",
- note:"Unabhängig seit 1991, davor Teil der Sowjetunion. Seit 2021 führt der Präsident auch die Regierung.",
- s:[["Askar Akajew",1990,2005],["Kurmanbek Bakijew",2005,2010],["Rosa Otunbajewa",2010,2011],["Almasbek Atambajew",2011,2017],["Sooronbai Dscheenbekow",2017,2020],["Sadyr Dschaparow",2020,0]]},
-{id:"kw",n:"Kuwait",f:"🇰🇼",r:"Asien",c:"green",st:"Emir",rt:"Premierminister",
- note:"Unabhängig seit 1961. Die Premierminister vor 2024 werden später einzeln ergänzt.",
- s:[["Abdullah III. as-Salim as-Sabah",1950,1965],["Sabah III. as-Salim as-Sabah",1965,1977],["Dschabir III. al-Ahmad as-Sabah",1977,2006],["Sabah IV. al-Ahmad as-Sabah",2006,2020],["Nawaf al-Ahmad as-Sabah",2020,2023],["Mischal al-Ahmad as-Sabah",2023,0]],
- g:[["Mehrere Premierminister",1962,2024,"wird einzeln ergänzt"],["Ahmad al-Abdullah as-Sabah",2024,0]]},
-{id:"la",n:"Laos",f:"🇱🇦",r:"Asien",c:"red",st:"König / Parteichef",rt:"Ministerpräsident",
- note:"Bis 1975 Königreich, seitdem Einparteienstaat: Die Macht liegt beim Parteichef. Die Regierungschefs des Königreichs werden später einzeln ergänzt.",
- s:[["Sisavang Vong",1946,1959,"König"],["Savang Vatthana",1959,1975,"König"],["Kaysone Phomvihane",1975,1992,"Parteichef"],["Khamtay Siphandone",1992,2006,"Parteichef"],["Choummaly Sayasone",2006,2016,"Parteichef"],["Bounnhang Vorachith",2016,2021,"Parteichef"],["Thongloun Sisoulith",2021,0,"Parteichef und Präsident"]],
- g:[["Regierungschefs des Königreichs",1945,1975,"u. a. Souvanna Phouma · wird einzeln ergänzt"],["Kaysone Phomvihane",1975,1991],["Khamtay Siphandone",1991,1998],["Sisavath Keobounphanh",1998,2001],["Bounnhang Vorachith",2001,2006],["Bouasone Bouphavanh",2006,2010],["Thongsing Thammavong",2010,2016],["Thongloun Sisoulith",2016,2021],["Phankham Viphavanh",2021,2022],["Sonexay Siphandone",2022,0]]},
-{id:"lb",n:"Libanon",f:"🇱🇧",r:"Asien",c:"red",st:"Präsident",rt:"Ministerpräsident",
- note:"Die Ministerpräsidenten wechseln sehr häufig und werden später einzeln ergänzt. Das Präsidentenamt war mehrfach längere Zeit unbesetzt.",
- s:[["Béchara el-Khoury",1943,1952],["Camille Chamoun",1952,1958],["Fuad Schihab",1958,1964],["Charles Helou",1964,1970],["Suleiman Frangieh",1970,1976],["Elias Sarkis",1976,1982],["Amin Gemayel",1982,1988],["Elias Hrawi",1989,1998],["Émile Lahoud",1998,2007],["Michel Sleiman",2008,2014],["Amt unbesetzt",2014,2016],["Michel Aoun",2016,2022],["Amt unbesetzt",2022,2025],["Joseph Aoun",2025,0]],
- g:[["Sehr viele Regierungen",1945,2025,"wird einzeln ergänzt"],["Nawaf Salam",2025,0]]},
-{id:"my",n:"Malaysia",f:"🇲🇾",r:"Asien",c:"blue",st:"König",rt:"Premierminister",
- note:"Unabhängig seit 1957. Der König wird alle fünf Jahre aus dem Kreis der Sultane gewählt. Die früheren Könige werden später einzeln ergänzt.",
- s:[["Wahlkönige (Wechsel alle fünf Jahre)",1957,2024,"wird einzeln ergänzt"],["Ibrahim Iskandar",2024,0,"Sultan von Johor"]],
- g:[["Tunku Abdul Rahman",1957,1970],["Abdul Razak",1970,1976],["Hussein Onn",1976,1981],["Mahathir Mohamad",1981,2003],["Abdullah Ahmad Badawi",2003,2009],["Najib Razak",2009,2018],["Mahathir Mohamad",2018,2020],["Muhyiddin Yassin",2020,2021],["Ismail Sabri Yaakob",2021,2022],["Anwar Ibrahim",2022,0]]},
-{id:"mv",n:"Malediven",f:"🇲🇻",r:"Asien",c:"green",st:"Staatsoberhaupt",
- note:"Unabhängig seit 1965, Republik seit 1968. Der Präsident ist zugleich Regierungschef.",
- s:[["Muhammad Fareed Didi",1954,1968,"Sultan"],["Ibrahim Nasir",1968,1978,"Präsident"],["Maumoon Abdul Gayoom",1978,2008,"Präsident"],["Mohamed Nasheed",2008,2012,"Präsident"],["Mohammed Waheed Hassan",2012,2013,"Präsident"],["Abdulla Yameen",2013,2018,"Präsident"],["Ibrahim Mohamed Solih",2018,2023,"Präsident"],["Mohamed Muizzu",2023,0,"Präsident"]]},
-{id:"mn",n:"Mongolei",f:"🇲🇳",r:"Asien",c:"blue",st:"Machthaber / Präsident",rt:"Ministerpräsident",
- note:"Bis 1990 kommunistischer Einparteienstaat. Die Regierungschefs von 1990 bis 2021 werden später einzeln ergänzt.",
- s:[["Chorloogiin Tschoibalsan",1939,1952,"Diktator"],["Jumdschaagiin Tsedenbal",1952,1984,"Parteichef"],["Dschambyn Batmönch",1984,1990,"Parteichef"],["Punsalmaagiin Otschirbat",1990,1997,"Präsident"],["Natsagiin Bagabandi",1997,2005,"Präsident"],["Nambaryn Enchbajar",2005,2009,"Präsident"],["Tsachiagiin Elbegdordsch",2009,2017,"Präsident"],["Chaltmaagiin Battulga",2017,2021,"Präsident"],["Uchnaagiin Chürelsüch",2021,0,"Präsident"]],
- g:[["Viele Regierungschefs",1990,2021,"wird einzeln ergänzt"],["Luwsannamsrain Ojuun-Erdene",2021,2025],["Gombodschawyn Dsandanschatar",2025,2026],["Njam-Osoryn Utschral",2026,0]]},
-{id:"mm",n:"Myanmar",f:"🇲🇲",r:"Asien",c:"gold",st:"Regierungschef / Machthaber",
- note:"Unabhängig seit 1948 (früher Birma). Aufgeführt ist, wer das Land tatsächlich regierte. Von 1962 bis 2011 und wieder seit 2021 herrscht das Militär.",
- s:[["U Nu",1948,1962,"Premierminister; 1958–1960 Übergangsregierung unter Ne Win"],["Ne Win",1962,1988,"Militärherrscher"],["Saw Maung",1988,1992,"Militärherrscher"],["Than Shwe",1992,2011,"Militärherrscher"],["Thein Sein",2011,2016,"Präsident"],["Aung San Suu Kyi",2016,2021,"Staatsberaterin, faktische Regierungschefin"],["Min Aung Hlaing",2021,0,"Militärherrscher, seit 2026 Präsident"]]},
-{id:"np",n:"Nepal",f:"🇳🇵",r:"Asien",c:"red",st:"König / Präsident",rt:"Premierminister",
- note:"Bis 2008 Königreich, seitdem Republik. Die Premierminister wechseln sehr häufig und werden später einzeln ergänzt.",
- s:[["Tribhuvan",1911,1955,"König"],["Mahendra",1955,1972,"König"],["Birendra",1972,2001,"König"],["Gyanendra",2001,2008,"König"],["Ram Baran Yadav",2008,2015,"Präsident"],["Bidya Devi Bhandari",2015,2023,"Präsidentin"],["Ram Chandra Paudel",2023,0,"Präsident"]],
- g:[["Sehr viele Regierungen",1945,2025,"wird einzeln ergänzt"],["Sushila Karki",2025,2026,"Übergangsregierung"],["Balen Shah",2026,0]]},
-{id:"kp",n:"Nordkorea",f:"🇰🇵",r:"Asien",c:"red",st:"Machthaber",rt:"Ministerpräsident",
- note:"Gegründet 1948. Diktatur der Familie Kim in dritter Generation. Die Ministerpräsidenten vor 2024 werden später einzeln ergänzt.",
- s:[["Kim Il-sung",1948,1994,"Diktator"],["Kim Jong-il",1994,2011,"Diktator"],["Kim Jong-un",2011,0,"Diktator"]],
- g:[["Mehrere Ministerpräsidenten",1948,2024,"wird einzeln ergänzt"],["Pak Thae-song",2024,0]]},
-{id:"om",n:"Oman",f:"🇴🇲",r:"Asien",c:"red",st:"Sultan",
- note:"Der Sultan ist zugleich Regierungschef.",
- s:[["Said bin Taimur",1932,1970],["Qabus bin Said",1970,2020],["Haitham bin Tariq",2020,0]]},
-{id:"tl",n:"Osttimor",f:"🇹🇱",r:"Asien",c:"red",st:"Präsident",rt:"Premierminister",
- note:"Unabhängig seit 2002, davor von Indonesien besetzt.",
- s:[["Xanana Gusmão",2002,2007],["José Ramos-Horta",2007,2012],["Taur Matan Ruak",2012,2017],["Francisco Guterres",2017,2022],["José Ramos-Horta",2022,0]],
- g:[["Marí Alkatiri",2002,2006],["José Ramos-Horta",2006,2007],["Xanana Gusmão",2007,2015],["Rui Maria de Araújo",2015,2017],["Marí Alkatiri",2017,2018],["Taur Matan Ruak",2018,2023],["Xanana Gusmão",2023,0]]},
-{id:"pk",n:"Pakistan",f:"🇵🇰",r:"Asien",c:"green",st:"Staatsoberhaupt",rt:"Premierminister",
- note:"Unabhängig seit 1947. Mehrmals herrschte das Militär. In diesen Zeiten gab es keinen oder nur einen machtlosen Premierminister.",
- s:[["Muhammad Ali Jinnah",1947,1948,"Generalgouverneur, Staatsgründer"],["Khawaja Nazimuddin",1948,1951,"Generalgouverneur"],["Ghulam Muhammad",1951,1955,"Generalgouverneur"],["Iskander Mirza",1955,1958,"ab 1956 Präsident"],["Muhammad Ayub Khan",1958,1969,"Militärherrscher"],["Yahya Khan",1969,1971,"Militärherrscher"],["Zulfikar Ali Bhutto",1971,1973,"Präsident"],["Fazal Elahi Chaudhry",1973,1978,"Präsident"],["Mohammed Zia-ul-Haq",1978,1988,"Militärherrscher (an der Macht seit 1977)"],["Ghulam Ishaq Khan",1988,1993,"Präsident"],["Farooq Leghari",1993,1997,"Präsident"],["Rafiq Tarar",1998,2001,"Präsident"],["Pervez Musharraf",2001,2008,"Militärherrscher (an der Macht seit 1999)"],["Asif Ali Zardari",2008,2013,"Präsident"],["Mamnoon Hussain",2013,2018,"Präsident"],["Arif Alvi",2018,2024,"Präsident"],["Asif Ali Zardari",2024,0,"Präsident"]],
- g:[["Liaquat Ali Khan",1947,1951],["Mehrere Regierungschefs",1951,1958,"wird einzeln ergänzt"],["Militärherrschaft ohne Premierminister",1958,1973],["Zulfikar Ali Bhutto",1973,1977],["Militärherrschaft unter Zia-ul-Haq",1977,1985],["Muhammad Khan Junejo",1985,1988],["Benazir Bhutto",1988,1990],["Nawaz Sharif",1990,1993],["Benazir Bhutto",1993,1996],["Nawaz Sharif",1997,1999],["Militärherrschaft unter Musharraf",1999,2002],["Zafarullah Khan Jamali",2002,2004],["Shaukat Aziz",2004,2007],["Yousaf Raza Gilani",2008,2012],["Raja Pervaiz Ashraf",2012,2013],["Nawaz Sharif",2013,2017],["Shahid Khaqan Abbasi",2017,2018],["Imran Khan",2018,2022],["Shehbaz Sharif",2022,2023],["Anwaar-ul-Haq Kakar",2023,2024,"Übergang"],["Shehbaz Sharif",2024,0]]},
-{id:"ps",n:"Palästina",f:"🇵🇸",r:"Asien",c:"green",st:"Präsident",rt:"Ministerpräsident",
- note:"Die Palästinensische Autonomiebehörde besteht seit 1994. Palästina wird von vielen, aber nicht von allen Staaten als Staat anerkannt. Die Ministerpräsidenten vor 2024 werden später einzeln ergänzt.",
- s:[["Jassir Arafat",1994,2004],["Mahmud Abbas",2005,0]],
- g:[["Mehrere Ministerpräsidenten",2003,2024,"wird einzeln ergänzt"],["Mohammad Mustafa",2024,0]]},
-{id:"ph",n:"Philippinen",f:"🇵🇭",r:"Asien",c:"blue",st:"Präsident",
- note:"Unabhängig seit 1946. Der Präsident ist zugleich Regierungschef.",
- s:[["Sergio Osmeña",1944,1946],["Manuel Roxas",1946,1948],["Elpidio Quirino",1948,1953],["Ramon Magsaysay",1953,1957],["Carlos P. Garcia",1957,1961],["Diosdado Macapagal",1961,1965],["Ferdinand Marcos",1965,1986,"ab 1972 Diktatur"],["Corazon Aquino",1986,1992],["Fidel Ramos",1992,1998],["Joseph Estrada",1998,2001],["Gloria Macapagal Arroyo",2001,2010],["Benigno Aquino III.",2010,2016],["Rodrigo Duterte",2016,2022],["Ferdinand „Bongbong“ Marcos Jr.",2022,0]]},
-{id:"sg",n:"Singapur",f:"🇸🇬",r:"Asien",c:"red",st:"Präsident",rt:"Premierminister",
- note:"Unabhängig seit 1965. Die Regierungsmacht liegt beim Premierminister.",
- s:[["Yusof Ishak",1965,1970],["Benjamin Sheares",1971,1981],["Devan Nair",1981,1985],["Wee Kim Wee",1985,1993],["Ong Teng Cheong",1993,1999],["S. R. Nathan",1999,2011],["Tony Tan",2011,2017],["Halimah Yacob",2017,2023],["Tharman Shanmugaratnam",2023,0]],
- g:[["Lee Kuan Yew",1959,1990],["Goh Chok Tong",1990,2004],["Lee Hsien Loong",2004,2024],["Lawrence Wong",2024,0]]},
-{id:"lk",n:"Sri Lanka",f:"🇱🇰",r:"Asien",c:"orange",st:"Regierungschef / Präsident",
- note:"Unabhängig seit 1948 (früher Ceylon). Aufgeführt ist, wer das Land regierte: bis 1978 der Premierminister, danach der Präsident. Eine sehr kurze Regierung im Jahr 1960 fehlt noch.",
- s:[["D. S. Senanayake",1948,1952,"Premierminister"],["Dudley Senanayake",1952,1953,"Premierminister"],["John Kotelawala",1953,1956,"Premierminister"],["S. W. R. D. Bandaranaike",1956,1959,"Premierminister"],["Wijeyananda Dahanayake",1959,1960,"Premierminister"],["Sirimavo Bandaranaike",1960,1965,"erste Premierministerin der Welt"],["Dudley Senanayake",1965,1970,"Premierminister"],["Sirimavo Bandaranaike",1970,1977,"Premierministerin"],["J. R. Jayewardene",1977,1989,"ab 1978 Präsident"],["Ranasinghe Premadasa",1989,1993,"Präsident"],["D. B. Wijetunga",1993,1994,"Präsident"],["Chandrika Kumaratunga",1994,2005,"Präsidentin"],["Mahinda Rajapaksa",2005,2015,"Präsident"],["Maithripala Sirisena",2015,2019,"Präsident"],["Gotabaya Rajapaksa",2019,2022,"Präsident"],["Ranil Wickremesinghe",2022,2024,"Präsident"],["Anura Kumara Dissanayake",2024,0,"Präsident"]]},
-{id:"kr",n:"Südkorea",f:"🇰🇷",r:"Asien",c:"blue",st:"Präsident",
- note:"Gegründet 1948. Der Präsident führt die Regierung. Bis 1987 herrschten lange Zeit Militärregierungen. Geschäftsführende Präsidenten sind nicht aufgeführt.",
- s:[["Rhee Syng-man",1948,1960],["Yun Bo-seon",1960,1962],["Park Chung-hee",1962,1979,"Militärherrscher (an der Macht seit 1961)"],["Choi Kyu-hah",1979,1980],["Chun Doo-hwan",1980,1988,"Militärherrscher"],["Roh Tae-woo",1988,1993],["Kim Young-sam",1993,1998],["Kim Dae-jung",1998,2003],["Roh Moo-hyun",2003,2008],["Lee Myung-bak",2008,2013],["Park Geun-hye",2013,2017],["Moon Jae-in",2017,2022],["Yoon Suk-yeol",2022,2025],["Lee Jae-myung",2025,0]]},
-{id:"sy",n:"Syrien",f:"🇸🇾",r:"Asien",c:"green",st:"Präsident",
- note:"Unabhängig seit 1946. Die vielen Präsidenten und Putsche bis 1970 werden später einzeln ergänzt. Ende 2024 wurde Baschar al-Assad gestürzt.",
- s:[["Viele Präsidenten und Putsche",1946,1970,"1958–1961 mit Ägypten vereinigt"],["Hafiz al-Assad",1970,2000,"Diktator"],["Baschar al-Assad",2000,2024,"Diktator"],["Ahmed asch-Scharaa",2024,0,"seit 2025 Übergangspräsident"]]},
-{id:"tj",n:"Tadschikistan",f:"🇹🇯",r:"Asien",c:"green",st:"Präsident",rt:"Ministerpräsident",
- note:"Unabhängig seit 1991, davor Teil der Sowjetunion. Die Regierungschefs vor 2013 werden später einzeln ergänzt.",
- s:[["Rahmon Nabijew",1991,1992],["Emomalij Rahmon",1992,0]],
- g:[["Mehrere Regierungschefs",1991,2013,"wird einzeln ergänzt"],["Qohir Rasulsoda",2013,0]]},
-{id:"tw",n:"Taiwan",f:"🇹🇼",r:"Asien",c:"blue",st:"Präsident",rt:"Regierungschef",
- note:"Die Regierung der Republik China zog sich 1949 nach Taiwan zurück. Die meisten Staaten erkennen Taiwan nicht als eigenen Staat an. Die Regierungschefs vor 2024 werden später einzeln ergänzt.",
- s:[["Chiang Kai-shek",1949,1975,"Diktator"],["Yen Chia-kan",1975,1978],["Chiang Ching-kuo",1978,1988],["Lee Teng-hui",1988,2000],["Chen Shui-bian",2000,2008],["Ma Ying-jeou",2008,2016],["Tsai Ing-wen",2016,2024],["Lai Ching-te",2024,0]],
- g:[["Viele Regierungschefs",1949,2024,"wird einzeln ergänzt"],["Cho Jung-tai",2024,0]]},
-{id:"th",n:"Thailand",f:"🇹🇭",r:"Asien",c:"blue",st:"König",rt:"Premierminister",
- note:"Die vielen Regierungen und Militärputsche bis 2001 werden später einzeln ergänzt.",
- s:[["Ananda Mahidol (Rama VIII.)",1935,1946],["Bhumibol Adulyadej (Rama IX.)",1946,2016],["Maha Vajiralongkorn (Rama X.)",2016,0]],
- g:[["Viele Regierungen und Militärputsche",1945,2001,"wird einzeln ergänzt"],["Thaksin Shinawatra",2001,2006],["Militär- und kurze Regierungen",2006,2008],["Abhisit Vejjajiva",2008,2011],["Yingluck Shinawatra",2011,2014],["Prayut Chan-o-cha",2014,2023,"nach dem Militärputsch 2014"],["Srettha Thavisin",2023,2024],["Paetongtarn Shinawatra",2024,2025],["Anutin Charnvirakul",2025,0]]},
-{id:"tm",n:"Turkmenistan",f:"🇹🇲",r:"Asien",c:"green",st:"Präsident",
- note:"Unabhängig seit 1991, davor Teil der Sowjetunion. Der Präsident ist zugleich Regierungschef.",
- s:[["Saparmyrat Nyýazow",1990,2006,"Diktator"],["Gurbanguly Berdimuhamedow",2006,2022],["Serdar Berdimuhamedow",2022,0]]},
-{id:"uz",n:"Usbekistan",f:"🇺🇿",r:"Asien",c:"blue",st:"Präsident",rt:"Ministerpräsident",
- note:"Unabhängig seit 1991, davor Teil der Sowjetunion.",
- s:[["Islam Karimow",1990,2016],["Schawkat Mirsijojew",2016,0]],
- g:[["Abdulhashim Mutalov",1992,1995],["Oʻtkir Sultonov",1995,2003],["Schawkat Mirsijojew",2003,2016],["Abdulla Aripov",2016,0]]},
-{id:"ae",n:"Vereinigte Arabische Emirate",f:"🇦🇪",r:"Asien",c:"green",st:"Präsident",rt:"Premierminister",
- note:"Gegründet 1971. Präsident ist der Herrscher von Abu Dhabi, Premierminister der Herrscher von Dubai.",
- s:[["Zayid bin Sultan Al Nahyan",1971,2004],["Chalifa bin Zayid Al Nahyan",2004,2022],["Mohammed bin Zayid Al Nahyan",2022,0]],
- g:[["Maktum bin Raschid Al Maktum",1971,1979],["Raschid bin Said Al Maktum",1979,1990],["Maktum bin Raschid Al Maktum",1990,2006],["Mohammed bin Raschid Al Maktum",2006,0]]},
-{id:"vn",n:"Vietnam",f:"🇻🇳",r:"Asien",c:"red",st:"Machthaber (Parteichef)",rt:"Ministerpräsident",
- note:"Bis 1975 war das Land geteilt. Aufgeführt ist Nordvietnam und ab 1976 das vereinte Vietnam. Die Macht liegt beim Parteichef. Südvietnam (1955–1975) wird später ergänzt.",
- s:[["Ho Chi Minh",1945,1969,"Präsident Nordvietnams"],["Lê Duẩn",1969,1986],["Trường Chinh",1986,1986],["Nguyễn Văn Linh",1986,1991],["Đỗ Mười",1991,1997],["Lê Khả Phiêu",1997,2001],["Nông Đức Mạnh",2001,2011],["Nguyễn Phú Trọng",2011,2024],["Tô Lâm",2024,0,"seit 2026 auch Präsident"]],
- g:[["Phạm Văn Đồng",1955,1987],["Phạm Hùng",1987,1988],["Đỗ Mười",1988,1991],["Võ Văn Kiệt",1991,1997],["Phan Văn Khải",1997,2006],["Nguyễn Tấn Dũng",2006,2016],["Nguyễn Xuân Phúc",2016,2021],["Phạm Minh Chính",2021,2026],["Lê Minh Hưng",2026,0]]}
-];
-var NOW=2026,$=function(i){return document.getElementById(i)},esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
-L.sort(function(a,b){return a.n.localeCompare(b.n,"de")});
+(function(){
+"use strict";
+var L=DATEN.L,D=DATEN.D,K=DATEN.K,F=DATEN.F,M=DATEN.M,NOW=2026,HEUTE=new Date(2026,11,23),STAND="23.12.2026";
+var FARBE={Europa:"blue",Asien:"red",Afrika:"gold",Amerika:"green",Ozeanien:"purple"},REG=["Alle","Europa","Asien","Afrika","Amerika","Ozeanien"],B={};
+L.forEach(function(c){B[c.id]=c;c.c=FARBE[c.r]});
+var $=function(i){return document.getElementById(i)},esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+function merke(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function fl(id){var p=F[id];return '<span class="fl" role="img" aria-label="Flagge '+esc(B[id].n)+'" style="background-position:'+(p[0]/14*100).toFixed(3)+'% '+(p[1]/13*100).toFixed(3)+'%"></span>'}
+var SAMMEL=/regierung|militärr|staatsräte|nationalrat|unbesetzt|wechsel|rana-familie|frühere staatsm|kein eigener|bürgerkrieg|militärherrschaft|militärputsch|staatspräsidium|kofürsten|capitani|übergangsverwaltung|militärrat|regiert direkt|übergangspräsidialrat|geschäftsführende präs/i;
+function istP(e){return !SAMMEL.test(e[0])}
+function dat(s){var a=s.split(".");return new Date(+a[2],a[1]-1,+a[0])}
+function akt(l){return(l||[]).filter(function(e){return e[2]===0})[0]}
 
-// Design-Umschalter
-var tm=$("tmenu"),tb=$("tbtn");
-function applyTheme(t){var r=t;if(t==="auto")r=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",r);[].forEach.call(tm.children,function(b){b.classList.toggle("on",b.dataset.t===t)})}
-var cur="dark";try{cur=localStorage.getItem("kompass-theme")||"dark"}catch(e){}
-applyTheme(cur);
-tb.onclick=function(){var o=tm.classList.toggle("open");tb.setAttribute("aria-expanded",o)};
-tm.onclick=function(e){var t=e.target.dataset.t;if(!t)return;cur=t;try{localStorage.setItem("kompass-theme",t)}catch(x){}applyTheme(t)};
+/* Design */
+var tm=$("tmenu"),tb=$("tbtn"),cur=merke("kompass-theme")||"dark";
+function thema(t){var r=t;if(t==="auto")r=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",r);[].forEach.call(tm.children,function(b){b.classList.toggle("on",b.dataset.t===t)})}
+thema(cur);tb.onclick=function(){tb.setAttribute("aria-expanded",tm.classList.toggle("open"))};
+tm.onclick=function(e){var t=e.target.dataset.t;if(t){merke("kompass-theme",t);thema(t)}};
 
-// Ansichten
-var views=["laender","jahr","info"],lastView="laender";
-function show(v){[].forEach.call(document.querySelectorAll(".view"),function(s){s.classList.remove("on")});$("v-"+v).classList.add("on");
- $("top").style.display=v==="detail"?"none":"";
- [].forEach.call(document.querySelectorAll(".tabs button"),function(b){b.classList.toggle("on",b.dataset.v===v)});
- if(v!=="detail"){lastView=v}window.scrollTo(0,0)}
-document.querySelector(".tabs").onclick=function(e){var v=e.target.dataset.v;if(v){location.hash=v}};
-function route(){var h=location.hash.replace("#","");if(h.indexOf("land-")===0){var c=L.filter(function(x){return x.id===h.slice(5)})[0];if(c){detail(c);return}}show(views.indexOf(h)>=0?h:"laender")}
+/* Navigation mit gemerkter Stelle */
+var VIEWS=["laender","jahr","karte-welt","deutschland","diktatoren","rekorde","quiz","info"],pos={},jetzt="laender",letzte="laender",treffer=null;
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+function zeige(v,top){[].forEach.call(document.querySelectorAll(".view"),function(s){s.classList.toggle("on",s.id==="v-"+v)});[].forEach.call($("nav").children,function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+v)});window.scrollTo(0,top||0)}
+var weg=0;window.addEventListener("scroll",function(){if(!weg)pos[jetzt]=window.scrollY},{passive:true});
+function route(){var h=location.hash.slice(1),z=jetzt.indexOf("land-")===0;weg=1;
+ if(h.indexOf("land-")===0&&B[h.slice(5)]){if(!z)letzte=jetzt;jetzt=h;land(B[h.slice(5)])}
+ else{h=VIEWS.indexOf(h)<0?"laender":h;jetzt=h;zeige(h,z?pos[h]:0);if(h==="karte-welt")karte()}
+ setTimeout(function(){weg=0},60)}
 window.addEventListener("hashchange",route);
 
-// Länderliste
-var region="Alle",regs=["Alle"];L.forEach(function(c){if(regs.indexOf(c.r)<0)regs.push(c.r)});
-function chips(){$("chips").innerHTML=regs.map(function(r){return '<button class="'+(r===region?"on":"")+'" data-r="'+r+'">'+r+'</button>'}).join("")}
-$("chips").onclick=function(e){if(e.target.dataset.r){region=e.target.dataset.r;chips();grid()}};
-function current(list){return(list||[]).filter(function(e){return e[2]===0})[0]}
-function grid(){var q=$("q").value.trim().toLowerCase();
- var out=L.filter(function(c){if(region!=="Alle"&&c.r!==region)return false;if(!q)return true;
-  if(c.n.toLowerCase().indexOf(q)>=0)return true;
-  return(c.s.concat(c.g||[])).some(function(e){return e[0].toLowerCase().indexOf(q)>=0})});
- $("grid").innerHTML=out.length?out.map(function(c){var a=current(c.s),b=current(c.g);
-  return '<button class="tile" style="--c:var(--'+c.c+')" data-id="'+c.id+'"><span class="flag">'+c.f+'</span><div class="label">'+esc(c.r)+'</div><h3>'+esc(c.n)+'</h3><p>'+esc(c.st)+': <b>'+esc(a?a[0]:"–")+'</b>'+(b?'<br>'+esc(c.rt)+': <b>'+esc(b[0])+'</b>':'')+'</p><div class="foot label"><span>'+(c.s.length+(c.g?c.g.length:0))+' Einträge</span><span>›</span></div></button>'}).join(""):'<div class="empty">Nichts gefunden. Dieses Land kommt in einer späteren Stufe dazu.</div>'}
-$("q").oninput=grid;
-$("grid").onclick=function(e){var t=e.target.closest(".tile");if(t)location.hash="land-"+t.dataset.id};
+/* Suche: ohne Sonderzeichen, mit anderen Schreibweisen */
+function fold(s){return s.toLowerCase().replace(/ß/g,"ss").replace(/ł/g,"l").replace(/đ|ð/g,"d").replace(/ı/g,"i").replace(/ø/g,"o").replace(/æ/g,"ae").replace(/ə/g,"a").replace(/þ/g,"th").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/['’ʻ‘]/g,"").replace(/[^a-z0-9]+/g," ").trim()}
+function laut(w){return w.replace(/dsch/g,"j").replace(/tsch|tch/g,"x").replace(/sch|sh/g,"s").replace(/ch|kh/g,"h").replace(/zh/g,"s").replace(/ph/g,"f").replace(/th/g,"t").replace(/ck/g,"k").replace(/w/g,"v").replace(/c/g,"k").replace(/z/g,"s").replace(/ou|oo/g,"u").replace(/ee/g,"i").replace(/[yj]/g,"i").replace(/(.)\1+/g,"$1")}
+var AL={us:"vereinigte staaten von amerika",gb:"england grossbritannien uk schottland",nl:"holland",by:"weissrussland",mm:"birma burma",cz:"tschechei cssr",ru:"udssr sowjetunion",rs:"jugoslawien",ch:"eidgenossenschaft",ae:"dubai abu dhabi vae emirate",ci:"cote divoire",sz:"swasiland",cd:"zaire kinshasa",cg:"brazzaville",mk:"mazedonien",tl:"timor leste",cv:"cabo verde",kh:"rote khmer",ir:"persien",lk:"ceylon",va:"papst vatikan kirchenstaat",zw:"rhodesien",bf:"obervolta",tr:"tuerkei",at:"oesterreich",kr:"korea",kp:"korea",de:"brd bundesrepublik ddr",ba:"bosnien",pg:"neuguinea"};
+var NA={"Michail Gorbatschow":"gorbachev gorbatschov","Nikita Chruschtschow":"khrushchev chruschtschev","Boris Jelzin":"yeltsin","Mohammed bin Salman":"mbs","Mao Zedong":"mao tse tung","Muammar al-Gaddafi":"qaddafi khadafi","Aljaksandr Lukaschenka":"lukaschenko lukashenko alexander","Saddam Hussein":"husain","Wladimir Putin":"vladimir","Baschar al-Assad":"bashar"};
+var IDX=[];L.forEach(function(c){var m={};["s","g"].forEach(function(k){(c[k]||[]).forEach(function(e){if(!istP(e))return;var x=m[e[0]];if(!x){x=m[e[0]]={c:c,n:e[0],e:[],w:(fold(e[0])+" "+(NA[e[0]]||"")).trim().split(" ")};IDX.push(x)}x.e.push([k,e])})});c.w=(fold(c.n)+" "+(AL[c.id]||"")).split(" ")});
+[["reich"],["kanzler"],["ddr"],["ddrs"],["ddrg"]].concat(Object.keys(D).map(function(k){return[k]})).forEach(function(a,i,arr){var k=a[0];if(k==="kabinette"||arr.findIndex(function(b){return b[0]===k})!==i)return;D[k].l.forEach(function(e){if(e[0].indexOf(" / ")<0)IDX.push({d:k,c:B.de,n:e[0],e:[["d",e]],w:fold(e[0]).split(" ")})})});
+IDX.forEach(function(x){x.p=x.w.map(laut)});
+function passt(w,p,q){return q.every(function(t){var tl=laut(t);return w.some(function(a){return a.indexOf(t)===0})||(t.length>=4&&p.some(function(a){return a.indexOf(tl)===0}))})}
+function spanne(e){var a=e[4]||String(e[1]);if(e[2]===0)return"seit "+a;return e[1]===e[2]&&!e[4]?""+e[1]:a+" – "+e[2]}
+function kachel(c,extra){var a=akt(c.s),b=akt(c.g);return '<a class="tile" style="--c:var(--'+c.c+')" href="#land-'+c.id+'">'+fl(c.id)+'<div><h3>'+esc(c.n)+'</h3>'+(extra||('<p>'+esc(c.st)+': <b>'+esc(a?a[0]:"–")+'</b>'+(b?'<br>'+esc(c.rt)+': <b>'+esc(b[0])+'</b>':'')+'</p>'))+'</div></a>'}
+function chips(el,liste,wert,fn){el.innerHTML=liste.map(function(r){var v=r.v||r,t=r.t||r;return '<button class="btn'+(v===wert?" on":"")+'" data-v="'+v+'">'+t+'</button>'}).join("");el.onclick=function(e){var v=e.target.dataset.v;if(v){[].forEach.call(el.children,function(b){b.classList.toggle("on",b.dataset.v===v)});fn(v)}}}
+var region="Alle";
+function liste(){var q=fold($("q").value),t=q?q.split(" "):[];
+ var ls=L.filter(function(c){return(region==="Alle"||c.r===region)&&(!q||passt(c.w,c.w.map(laut),t))});
+ var ps=q.length>1?IDX.filter(function(x){return(region==="Alle"||x.c.r===region)&&passt(x.w,x.p,t)}):[];
+ ps.sort(function(a,b){var g=function(x){return t.every(function(u){return x.w.indexOf(u)>=0})?0:1};return g(a)-g(b)||b.e[b.e.length-1][1][1]-a.e[a.e.length-1][1][1]});
+ $("hits").innerHTML=ps.length?'<div class="label zw">Personen ('+ps.length+')</div><div class="grid">'+ps.slice(0,24).map(function(x){var seen={};return '<a class="tile pers" href="'+(x.d?'#deutschland" data-d="'+x.d:'#land-'+x.c.id)+'" data-p="'+esc(x.n)+'">'+fl(x.c.id)+'<div><h3>'+esc(x.n)+'</h3><p>'+x.e.map(function(y){return esc(x.d?D[x.d].t:y[0]==="s"?x.c.st:x.c.rt)+': '+spanne(y[1])}).filter(function(s){var u=!seen[s];seen[s]=1;return u}).join("<br>")+'<br>'+esc(x.c.n)+'</p></div></a>'}).join("")+'</div>'+(ps.length>24?'<p class="empty">Weitere Treffer: Bitte genauer suchen.</p>':'')+(ls.length?'<div class="label zw">Länder ('+ls.length+')</div>':''):"";
+ $("grid").innerHTML=ls.map(function(c){return kachel(c)}).join("")||(ps.length?"":'<div class="empty">Nichts gefunden. Prüfe bitte die Schreibweise.</div>')}
+$("q").oninput=liste;
+$("hits").onclick=function(e){var a=e.target.closest("a");if(!a)return;treffer=a.dataset.p;if(a.dataset.d)deutsch(a.dataset.d)};
+chips($("chips"),REG,region,function(v){region=v;liste()});
 
-// Länderseite
-function rows(list,y1){var max=Math.max.apply(null,list.map(function(e){return(e[2]||NOW)-e[1]}))||1;
- return list.slice().reverse().map(function(e){var end=e[2]||NOW,d=end-e[1];
-  var yrs=e[2]===0?"seit "+e[1]:(e[1]===e[2]?""+e[1]:e[1]+"–"+e[2]);
-  var dur=y1?"1 Jahr":d<1?"unter 1 Jahr":(d===1?"rund 1 Jahr":"rund "+d+" Jahre");
-  return '<div class="row'+(e[2]===0?" now":"")+'"><div class="yrs">'+yrs+(e[2]===0?'<span class="pill">IM AMT</span>':'')+'</div><div class="nm">'+esc(e[0])+'</div><div class="sub">'+(e[3]?esc(e[3])+" · ":"")+dur+'</div><div class="bar"><i style="width:'+Math.max(4,Math.round(d/max*100))+'%"></i></div></div>'}).join("")}
-function detail(c){var h='<button class="back" id="bk">‹ Zurück</button><div class="dhead"><span class="flag">'+c.f+'</span><div><div class="label">'+esc(c.r)+' · 1945 bis heute</div><h2>'+esc(c.n)+'</h2></div></div>';
- if(c.note)h+='<div class="note">'+esc(c.note)+'</div>';
- h+='<div class="cols"><div class="sec" style="--c:var(--'+c.c+')"><h4>'+esc(c.st)+'</h4>'+rows(c.s,c.y1)+'</div>';
- if(c.g)h+='<div class="sec" style="--c:var(--gold)"><h4>'+esc(c.rt)+'</h4>'+rows(c.g)+'</div>';
- h+='</div>';$("v-detail").innerHTML=h;show("detail");
- $("bk").onclick=function(){location.hash=lastView}}
+/* Zeitleiste */
+function tage(e,n){var a=e[4]?dat(e[4]):null,b=e[2]===0?HEUTE:n&&n[4]&&n[1]===e[2]?dat(n[4]):null;return a&&b&&b>=a?(b-a)/864e5:null}
+function dauer(e,n){var t=tage(e,n);if(t!==null){if(t<60)return Math.max(1,Math.round(t))+(Math.round(t)<=1?" Tag":" Tage");if(t<700)return Math.round(t/30.44)+" Monate";return(t/365.25).toFixed(1).replace(".",",").replace(",0","")+" Jahre"}
+ var d=(e[2]||NOW)-e[1];return d<1?"unter 1 Jahr":d===1?"rund 1 Jahr":"rund "+d+" Jahre"}
+function zeilen(l,y1){var mx=Math.max.apply(null,l.map(function(e){return istP(e)?(e[2]||NOW)-e[1]:1}))||1;
+ return l.map(function(e,i){var n=l[i+1],p=istP(e),j=(e[2]||NOW)-e[1],en=e[2]===0?"":n&&n[4]&&n[1]===e[2]?n[4]:e[2],y=e[2]===0?"seit "+(e[4]||e[1]):(e[4]||e[1])===en||(!e[4]&&e[1]===e[2])?""+e[1]:(e[4]||e[1])+" – "+en;
+ return '<div class="row'+(e[2]===0?" now":"")+'" data-n="'+esc(e[0])+'"><div class="yrs">'+y+(e[2]===0?'<span class="pill">IM AMT</span>':'')+'</div><div class="nm">'+esc(e[0])+'</div><div class="sub">'+(e[3]?esc(e[3])+" · ":"")+(y1?"1 Jahr":dauer(e,n))+'</div>'+(p&&!y1?'<div class="bar"><i style="width:'+Math.max(3,Math.min(100,Math.round(j/mx*100)))+'%"></i></div>':'')+'</div>'}).reverse().join("")}
+function land(c){var von=Math.max(1945,Math.min(c.s[0][1],c.g?c.g[0][1]:9999));
+ $("v-detail").innerHTML='<button class="btn" id="bk">‹ Zurück</button><div class="dhead">'+fl(c.id)+'<div><div class="label">'+c.r+' · '+von+' bis heute</div><h2>'+esc(c.n)+'</h2></div></div>'+(c.note?'<div class="note">'+esc(c.note)+'</div>':'')+(c.id==="de"?'<a class="btn" href="#deutschland">Deutschland ausführlich ›</a>':'')+
+ '<div class="cols'+(c.g?'':' eins')+'"><div class="sec" style="--c:var(--'+c.c+')"><h4>'+esc(c.st)+'</h4>'+zeilen(c.s,c.y1)+'</div>'+(c.g?'<div class="sec" style="--c:var(--orange)"><h4>'+esc(c.rt)+'</h4>'+zeilen(c.g)+'</div>':'')+'</div>'+
+ '<div class="src"><a class="btn" target="_blank" rel="noopener" href="https://de.wikipedia.org/w/index.php?search='+encodeURIComponent("Liste Staatsoberhäupter Regierungschefs "+c.n.split(" / ")[0])+'">Bei Wikipedia nachprüfen ↗</a><a class="btn" target="_blank" rel="noopener" href="https://www.rulers.org/">rulers.org ↗</a></div>';
+ zeige("detail");$("bk").onclick=function(){location.hash=letzte};markiere($("v-detail"))}
+function markiere(el){if(!treffer)return;var r=[].filter.call(el.querySelectorAll(".row"),function(x){return x.dataset.n===treffer});treffer=null;r.forEach(function(x){x.classList.add("hit")});if(r[0])setTimeout(function(){r[0].scrollIntoView({block:"center"})},80)}
 
-// Jahres-Suche
-function inYear(list,y){return(list||[]).filter(function(e){return e[1]<=y&&(e[2]===0||e[2]>=y)}).map(function(e){return esc(e[0])}).join(" → ")}
-function year(){var y=+$("yr").value;$("ynum").textContent=y;
- $("ylist").innerHTML=L.map(function(c){var a=inYear(c.s,y),b=inYear(c.g,y);
-  return '<div class="yrow" data-id="'+c.id+'"><span class="f">'+c.f+'</span><div><b>'+esc(c.n)+'</b><div><em>'+esc(c.st)+':</em> '+(a||"–")+'</div>'+(c.g?'<div><em>'+esc(c.rt)+':</em> '+(b||"–")+'</div>':'')+'</div></div>'}).join("")}
-$("yr").oninput=year;
-$("ym").onclick=function(){$("yr").value=Math.max(1945,+$("yr").value-1);year()};
-$("yp").onclick=function(){$("yr").value=Math.min(NOW,+$("yr").value+1);year()};
-$("ylist").onclick=function(e){var t=e.target.closest(".yrow");if(t)location.hash="land-"+t.dataset.id};
+/* Jahr */
+var yreg="Alle";$("yr").value=Math.min(NOW,Math.max(1945,+merke("staaten-jahr")||1989));
+function imJahr(l,y){return(l||[]).filter(function(e){return e[1]<=y&&(e[2]===0||e[2]>=y)}).map(function(e){return esc(e[0])}).join(" → ")}
+function jahr(){var y=+$("yr").value,q=fold($("yq").value),t=q?q.split(" "):[],n=0;$("ynum").textContent=y;merke("staaten-jahr",y);
+ var h=L.map(function(c){if(yreg!=="Alle"&&c.r!==yreg||q&&!passt(c.w,c.w.map(laut),t))return"";var a=imJahr(c.s,y),b=imJahr(c.g,y);if(!a&&!b)return"";n++;return kachel(c,'<p>'+(a?esc(c.st)+': <b>'+a+'</b>':'')+(a&&b?'<br>':'')+(b?esc(c.rt)+': <b>'+b+'</b>':'')+'</p>')}).join("");
+ $("ylist").innerHTML=h||'<div class="empty">Dieses Land gab es '+y+' noch nicht als eigenen Staat, oder die Suche passt nicht.</div>';$("yzahl").textContent=n+" Länder mit Eintrag"}
+$("yr").oninput=jahr;$("yq").oninput=jahr;$("ym").onclick=function(){$("yr").value=+$("yr").value-1;jahr()};$("yp").onclick=function(){$("yr").value=+$("yr").value+1;jahr()};
+chips($("ychips"),REG,yreg,function(v){yreg=v;jahr()});
 
-$("count").textContent=L.length+" Länder · Europa und Asien komplett · Stand 12.12.2026";
-try{if(/(^|\/\/)start\.kompassapps\.de/.test(document.referrer)||sessionStorage.getItem("von-start")){sessionStorage.setItem("von-start","1");$("home").style.display="inline-flex"}}catch(e){}
-chips();grid();year();route();
+/* Karte */
+var AUS={Alle:"30 0 940 780",Europa:"445 60 190 175",Asien:"560 60 340 330",Afrika:"430 250 230 285",Amerika:"110 60 340 690",Ozeanien:"750 330 230 230"},kfertig=0;
+AUS.Alle="60 0 905 400";AUS.Europa="440 25 165 115";AUS.Asien="545 50 330 215";AUS.Afrika="435 125 205 205";AUS.Amerika="120 20 340 375";AUS.Ozeanien="765 210 210 155";
+function karte(){if(kfertig)return;kfertig=1;$("karte").innerHTML='<svg viewBox="'+AUS.Alle+'" role="group" aria-label="Weltkarte">'+M.map(function(m){return '<path d="'+m[1]+'"'+(m[0]?' data-id="'+m[0]+'" style="--c:var(--'+B[m[0]].c+')"><title>'+esc(B[m[0]].n)+'</title></path>':'/>')}).join("")+'</svg>';
+ $("karte").onclick=function(e){var p=e.target.closest("path[data-id]");if(!p)return;[].forEach.call($("karte").querySelectorAll(".on"),function(x){x.classList.remove("on")});[].forEach.call($("karte").querySelectorAll('[data-id="'+p.dataset.id+'"]'),function(x){x.classList.add("on")});$("kinfo").innerHTML=kachel(B[p.dataset.id])}}
+chips($("kchips"),REG.map(function(r){return{v:r,t:r==="Alle"?"Welt":r}}),"Alle",function(v){$("karte").firstChild.setAttribute("viewBox",AUS[v])});
+
+/* Deutschland */
+var LAND=["bw","by","be","bb","hb","hh","he","mv","ni","nw","rp","sl","sn","st","sh","th"],MIN=["finanzen","innen","aussen","verteidigung","wirtschaft","justiz","arbeit","gesundheit","umwelt","verkehr"],
+EXTRA=[["Forschung, Technologie und Raumfahrt","Dorothee Bär","CSU"],["Bildung, Familie, Senioren, Frauen und Jugend","Karin Prien","CDU"],["Digitales und Staatsmodernisierung","Karsten Wildberger","CDU"],["Landwirtschaft, Ernährung und Heimat","Alois Rainer","CSU"],["Entwicklung und Zusammenarbeit","Reem Alabali Radovan","SPD"],["Wohnen, Stadtentwicklung und Bauwesen","Verena Hubertz","SPD"],["Kanzleramt und besondere Aufgaben","Nina Warken","CDU, seit 29.7.2026"]];
+var DT=[{v:"heute",t:"Heute"},{v:"bund",t:"Kanzler"},{v:"minister",t:"Minister"},{v:"laender",t:"Bundesländer"},{v:"ddr",t:"DDR"},{v:"reich",t:"1871–1945"}],dtab="heute";
+function sek(k,f){return '<div class="sec" style="--c:var(--'+f+')"><h4>'+esc(D[k].t)+'</h4>'+zeilen(D[k].l)+'</div>'}
+function zl(o,n,p){return '<div class="row now"><div class="yrs">'+esc(o)+'</div><div class="nm">'+esc(n)+'</div><div class="sub">'+esc(p)+'</div></div>'}
+function auswahl(l,w,f){$("dinhalt").innerHTML='<div class="chips" id="dsub"></div><div id="dl"></div>';function z(k){$("dl").innerHTML=sek(k,f)}chips($("dsub"),l.map(function(k){return{v:k,t:f==="green"?D[k].t.split(":")[0].replace(" (bis 1990 West-Berlin)",""):D[k].t.replace(/Bundesminister (des |der |für )?/,"").replace("Auswärtigen","Außen").replace("Innern","Inneres")}}),w,z);z(w)}
+function dzeig(v,k){dtab=v;var h="";
+ if(v==="heute"){var a=akt(B.de.s),b=akt(B.de.g);h='<div class="cols"><div class="sec" style="--c:var(--gold)"><h4>Bundesregierung</h4>'+zl("Bundespräsident",a[0],a[3])+zl("Bundeskanzler",b[0],b[3])+MIN.map(function(k){var e=akt(D[k].l);return zl(D[k].t.replace(/Bundesminister (des |der |für )?/,"").replace("Auswärtigen","Auswärtiges").replace("Innern","Inneres"),e[0],e[3])}).join("")+EXTRA.map(function(e){return zl(e[0],e[1],e[2])}).join("")+'</div><div class="sec" style="--c:var(--green)"><h4>Regierungschefs der Bundesländer</h4>'+LAND.map(function(k){var e=akt(D[k].l);return zl(D[k].t.split(":")[0].replace(" (bis 1990 West-Berlin)",""),e[0],e[3]+(/seit/.test(e[3])?"":" · seit "+e[1]))}).join("")+'</div></div>'}
+ if(v==="bund")h='<div class="cols"><div class="sec" style="--c:var(--gold)"><h4>Bundeskanzler</h4>'+zeilen(B.de.g)+'</div><div class="sec" style="--c:var(--blue)"><h4>Bundespräsident</h4>'+zeilen(B.de.s)+'</div></div>'+sek("kabinette","orange");
+ if(v==="ddr")h='<div class="note">Die DDR war eine Diktatur der SED. Freie Wahlen gab es erst im März 1990. Am 3. Oktober 1990 trat sie der Bundesrepublik bei.</div><div class="cols">'+sek("ddr","red")+sek("ddrg","orange")+sek("ddrs","blue")+'</div>';
+ if(v==="reich")h='<div class="note">Kaiserreich bis 1918, danach die Weimarer Republik und von 1933 bis 1945 die Diktatur der Nationalsozialisten.</div><div class="cols">'+sek("reich","purple")+sek("kanzler","gold")+'</div>';
+ if(v==="minister")auswahl(MIN,k||"aussen","blue");else if(v==="laender")auswahl(LAND,k||"by","green");else $("dinhalt").innerHTML=h}
+chips($("dchips"),DT,"heute",function(v){dzeig(v)});
+function deutsch(k){var v=MIN.indexOf(k)>=0?"minister":LAND.indexOf(k)>=0?"laender":/ddr/.test(k)?"ddr":"reich";chips($("dchips"),DT,v,function(x){dzeig(x)});dzeig(v,k);setTimeout(function(){markiere($("dinhalt"))},120)}
+
+/* Diktatoren */
+function dikt(r){$("xliste").innerHTML=K.filter(function(k){return r==="Alle"||(r==="amt"?/^seit/.test(k.z):B[k.id].r===r)}).map(function(k){return '<div class="box" style="margin:0"><div class="dhead" style="margin:0 0 6px">'+fl(k.id).replace('class="fl"','class="fl" ')+'<div><div class="yrs" style="--c:var(--red)">'+k.z+(/^seit/.test(k.z)?'<span class="pill">IM AMT</span>':'')+'</div><div class="nm">'+esc(k.n)+'</div><div class="sub">'+esc(k.land)+' · '+k.leb+'</div></div></div><p class="fakt"><b>An die Macht:</b> '+esc(k.auf)+'</p><p class="fakt"><b>Ende:</b> '+esc(k.ende)+'</p><p class="fakt"><b>Bekannt für:</b> '+esc(k.fakt)+'</p></div>'}).join("")}
+chips($("xchips"),[{v:"Alle",t:"Alle"},{v:"amt",t:"Heute im Amt"},"Europa","Asien","Afrika","Amerika"],"Alle",dikt);
+
+/* Rekorde */
+var MON=/könig|monarch|kaiser|fürst|sultan|emir|großherzog|papst|schah|regent/i;
+(function(){var P={};L.forEach(function(c){["s","g"].forEach(function(k){(c[k]||[]).forEach(function(e,i){if(!istP(e)||c.y1)return;var id=c.id+"|"+e[0],t=tage(e,c[k][i+1]);t=t===null?((e[2]||NOW)-e[1])*365.25:t;var x=P[id]||(P[id]={c:c,n:e[0],s:0,g:0,z:{s:0,g:0},a:0,v:e[1],m:MON.test(e[3]||"")||k==="s"&&MON.test(c.st)&&!/\/|machthaber|präsident/i.test(c.st)});x[k]+=t;x.z[k]++;if(e[2]===0){x.a=Math.max(x.a,t);x.v=e[1]}})})});
+ var A=Object.keys(P).map(function(k){var x=P[k];x.t=Math.max(x.s,x.g);x.zz=Math.max(x.z.s,x.z.g);return x});
+ function r(t,f,l,w){return '<div class="sec" style="--c:var(--'+f+')"><h4>'+t+'</h4>'+l.map(function(x,i){return '<a class="tile" style="--c:var(--'+f+');margin-bottom:7px" href="#land-'+x.c.id+'">'+fl(x.c.id)+'<div><p><b>'+(i+1)+'. '+esc(x.n)+'</b><br>'+esc(x.c.n)+' · '+w(x)+'</p></div></a>'}).join("")+'</div>'}
+ var j=function(d){return "rund "+Math.round(d/365.25)+" Jahre"},s=function(k){return function(a,b){return b[k]-a[k]}};
+ var neu=[];L.forEach(function(c){["s","g"].forEach(function(k){var e=akt(c[k]);if(e&&e[4]&&/2026$/.test(e[4])&&istP(e))neu.push({c:c,n:e[0],d:dat(e[4]),w:"seit "+e[4]})})});neu.sort(function(a,b){return b.d-a.d});
+ $("rek").innerHTML=r("Am längsten an der Macht (ohne Monarchen)","gold",A.filter(function(x){return!x.m}).sort(s("t")).slice(0,15),function(x){return j(x.t)})+r("Am längsten auf dem Thron","purple",A.filter(function(x){return x.m}).sort(s("t")).slice(0,15),function(x){return j(x.t)})+r("Heute am längsten im Amt (ohne Monarchen)","red",A.filter(function(x){return x.a&&!x.m}).sort(s("a")).slice(0,15),function(x){return j(x.a)+" · seit "+x.v})+r("Neu im Amt 2026","green",neu.slice(0,15),function(x){return x.w})+r("Die meisten Comebacks","orange",A.filter(function(x){return x.zz>2}).sort(s("zz")).slice(0,15),function(x){return x.zz+"-mal im Amt"})})();
+
+/* Quiz */
+var LEICHT="de us fr gb it es tr ru at cn jp in il za pl br ca".split(" "),Q=null;
+function mix(a){for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t}return a}
+function frage(st){for(var n=0;n<400;n++){var c=st==="leicht"?B[LEICHT[Math.random()*LEICHT.length|0]]:L[Math.random()*L.length|0],k=c.g&&Math.random()<.6?"g":"s",l=c[k],y=1950+(Math.random()*76|0);
+ var t=l.filter(function(e){return e[1]<=y&&(e[2]===0||e[2]>=y)});if(t.length!==1||!istP(t[0])||t[0][1]===y&&y!==NOW)continue;
+ var o={};l.forEach(function(e){if(istP(e)&&e[0]!==t[0][0])o[e[0]]=Math.abs(e[1]-y)});var f=Object.keys(o).sort(function(a,b){return o[a]-o[b]}).slice(0,6);if(f.length<3)continue;
+ var id=c.id+k+y;if(Q.weg[id])continue;Q.weg[id]=1;return{c:c,y:y,t:k==="g"?c.rt:c.st,a:t[0],o:mix(mix(f).slice(0,3).concat(t[0][0]))}}}
+function qstart(){var b=merke("staaten-quiz");$("qz").innerHTML='<p class="lead">10 Fragen: Wer war in welchem Jahr an der Macht?'+(b?' Dein Rekord: <b>'+esc(b)+' von 10</b>.':'')+'</p><div class="chips"><button class="btn" data-s="leicht">Bekannte Länder</button><button class="btn" data-s="schwer">Ganze Welt (schwer)</button></div>'}
+function qz(){if(Q.n===10){var b=+merke("staaten-quiz")||0;if(Q.p>b)merke("staaten-quiz",Q.p);$("qz").innerHTML='<div class="box"><div class="label">Ergebnis</div><div class="ynum">'+Q.p+' / 10</div><p class="fakt">'+(Q.p>8?"Hervorragend!":Q.p>5?"Gut gemacht!":"Übung macht den Meister.")+'</p></div><button class="btn on" data-s="'+Q.st+'">Nochmal spielen</button> <button class="btn" data-s="zur">Auswahl</button>';return}
+ var f=Q.f=frage(Q.st);$("qz").innerHTML='<div class="box"><div class="label">Frage '+(Q.n+1)+' von 10 · '+Q.p+' richtig</div><div class="dhead">'+fl(f.c.id)+'<div class="nm">'+esc(f.c.n)+', '+f.y+':<br>Wer war '+esc(f.t)+'?</div></div>'+f.o.map(function(o){return '<button class="opt" data-o="'+esc(o)+'">'+esc(o)+'</button>'}).join("")+'<div id="qa"></div></div>'}
+$("qz").onclick=function(e){var b=e.target.closest("button");if(!b)return;var s=b.dataset.s;if(s==="zur")return qstart();if(s){Q={st:s,n:0,p:0,weg:{}};return qz()}if(b.dataset.w){Q.n++;return qz()}
+ if(!b.dataset.o||Q.f.fertig)return;Q.f.fertig=1;var r=Q.f.a;[].forEach.call($("qz").querySelectorAll(".opt"),function(x){if(x.dataset.o===r[0])x.classList.add("ok");else if(x===b)x.classList.add("no")});if(b.dataset.o===r[0])Q.p++;
+ $("qa").innerHTML='<p class="fakt">'+(b.dataset.o===r[0]?"✓ Richtig! ":"✗ Leider falsch. ")+esc(r[0])+": "+spanne(r)+'.</p><button class="btn on" data-w="1" style="margin-top:8px">'+(Q.n===9?"Zum Ergebnis":"Nächste Frage ›")+'</button>'};
+
+var ein=0;L.forEach(function(c){ein+=c.s.length+(c.g||[]).length});
+$("count").textContent=L.length+" Länder · Stand "+STAND;
+$("itext").textContent="Alle "+L.length+" Länder mit "+ein.toLocaleString("de-DE")+" Einträgen von 1945 bis heute, dazu Deutschland ausführlich (Bundesminister, Bundesländer, DDR, 1871–1945), 40 Diktatoren, Weltkarte, Rekorde und ein Quiz.";
+liste();jahr();dzeig("heute");dikt("Alle");qstart();route();
+try{if(/^https:\/\/start\.kompassapps\.de/.test(document.referrer)||sessionStorage.getItem("von-start")){sessionStorage.setItem("von-start","1");$("home").style.display="inline-flex"}}catch(e){}
+})();
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol==="https:"&&/kompassapps\.de$/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(function(){})</script>
 </body>
